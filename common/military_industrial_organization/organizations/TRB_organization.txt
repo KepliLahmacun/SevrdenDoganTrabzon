@@ -1,0 +1,289 @@
+#####################################################################
+# SEVR'DEN DOĞAN TRABZON - ASKERÎ SANAYİ KURULUŞLARI (MİO)
+#####################################################################
+
+# 1. TRABZON TERSANE-İ ÂMİRESİ VE TAKA TEZGÂHLARI
+TRB_trabzon_tersanesi_organization = {
+	include = generic_raider_ship_organization
+	icon = GFX_idea_generic_naval_manufacturer_2
+
+	allowed = {
+		original_tag = TRB
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	initial_trait = {
+		name = TRB_mio_initial_trait_black_sea_taka_shipwrights
+
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+
+		equipment_bonus = {
+			naval_speed = 0.05
+			naval_range = 0.05
+		}
+	}
+
+	add_trait = {
+		token = TRB_mio_trait_armed_taka_raiders
+		name = TRB_mio_trait_armed_taka_raiders
+		icon = GFX_generic_mio_department_icon_ship_general_offense
+		special_trait_background = yes
+
+		position = { x = 4 y = 0 }
+
+		available = {
+			owner = {
+				has_completed_focus = TRB_ipsiz_receps_armed_takas
+			}
+		}
+
+		limit_to_equipment_type = { screen_ship }
+
+		equipment_bonus = {
+			naval_speed = 0.08
+			surface_visibility = -0.08
+			lg_attack = 0.05
+		}
+	}
+
+	add_trait = {
+		token = TRB_mio_trait_faroz_coastal_sub_pens
+		name = TRB_mio_trait_faroz_coastal_sub_pens
+		icon = GFX_generic_mio_department_icon_ship_submarine_survivability
+		special_trait_background = yes
+
+		position = { x = 0 y = 1 }
+		relative_position_id = TRB_mio_trait_armed_taka_raiders
+
+		any_parent = { TRB_mio_trait_armed_taka_raiders }
+
+		available = {
+			owner = {
+				has_completed_focus = TRB_faroz_torpedo_and_submarine_pens
+			}
+		}
+
+		limit_to_equipment_type = { submarine }
+
+		equipment_bonus = {
+			torpedo_attack = 0.08
+			sub_visibility = -0.08
+			naval_range = 0.05
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+	}
+}
+
+# 2. SÜRMENE ÇELİK VE TÜFEK İMALATHANESİ
+TRB_surmene_silah_organization = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+
+	allowed = {
+		original_tag = TRB
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	initial_trait = {
+		name = TRB_mio_initial_trait_surmene_forged_steel
+
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+
+		equipment_bonus = {
+			reliability = 0.05
+			soft_attack = 0.03
+		}
+	}
+
+	add_trait = {
+		token = TRB_mio_trait_macka_underground_lathes
+		name = TRB_mio_trait_macka_underground_lathes
+		icon = GFX_generic_mio_department_icon_infantry_production
+		special_trait_background = yes
+
+		position = { x = 3 y = 0 }
+
+		available = {
+			owner = {
+				has_completed_focus = TRB_macka_arms_workshops
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.06
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+
+	add_trait = {
+		token = TRB_mio_trait_surmene_dagger_and_barrel_tempering
+		name = TRB_mio_trait_surmene_dagger_and_barrel_tempering
+		icon = GFX_generic_mio_department_icon_infantry_offense
+		special_trait_background = yes
+
+		position = { x = 0 y = 1 }
+		relative_position_id = TRB_mio_trait_macka_underground_lathes
+
+		any_parent = { TRB_mio_trait_macka_underground_lathes }
+
+		available = {
+			owner = {
+				has_completed_focus = TRB_surmene_steel_and_cutlery_arsenals
+			}
+		}
+
+		equipment_bonus = {
+			soft_attack = 0.06
+			breakthrough = 0.06
+			reliability = 0.05
+		}
+	}
+}
+
+# 3. MAÇKA CEBEHANE VE DAĞ TOPÇU ATÖLYESİ
+TRB_macka_tophane_organization = {
+	include = generic_artillery_organization
+	icon = GFX_idea_generic_artillery_manufacturer_2
+
+	allowed = {
+		original_tag = TRB
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	initial_trait = {
+		name = TRB_mio_initial_trait_zigana_mountain_ordnance
+
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+
+		equipment_bonus = {
+			defense = 0.05
+			soft_attack = 0.03
+		}
+	}
+
+	add_trait = {
+		token = TRB_mio_trait_collapsible_zigana_howitzers
+		name = TRB_mio_trait_collapsible_zigana_howitzers
+		icon = GFX_generic_mio_department_icon_artillery
+		special_trait_background = yes
+
+		position = { x = 3 y = 1 }
+
+		available = {
+			owner = {
+				has_completed_focus = TRB_mountain_pack_artillery
+			}
+		}
+
+		equipment_bonus = {
+			soft_attack = 0.06
+			breakthrough = 0.06
+			defense = 0.05
+		}
+	}
+
+	add_trait = {
+		token = TRB_mio_trait_gumushane_copper_shell_casings
+		name = TRB_mio_trait_gumushane_copper_shell_casings
+		icon = GFX_generic_mio_department_icon_artillery_materials
+		special_trait_background = yes
+
+		position = { x = 5 y = 1 }
+
+		available = {
+			owner = {
+				has_completed_focus = TRB_gumushane_chrome_and_copper_mines
+			}
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+			production_resource_need_factor = -0.15
+		}
+	}
+}
+
+# 4. BOZTEPE TAYYARE BAKIM VE İMALAT HANGARLARI
+TRB_boztepe_tayyare_organization = {
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_2
+
+	allowed = {
+		original_tag = TRB
+		has_dlc = "Arms Against Tyranny"
+	}
+
+	initial_trait = {
+		name = TRB_mio_initial_trait_pontic_ridge_aviators
+
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+
+		equipment_bonus = {
+			air_agility = 0.05
+			reliability = 0.05
+		}
+	}
+
+	add_trait = {
+		token = TRB_mio_trait_boztepe_wind_tunnel_rigging
+		name = TRB_mio_trait_boztepe_wind_tunnel_rigging
+		icon = GFX_generic_mio_department_icon_plane_light_engine
+		special_trait_background = yes
+
+		position = { x = 0 y = 0 }
+
+		available = {
+			owner = {
+				has_completed_focus = TRB_boztepe_airfield_expansion
+			}
+		}
+
+		equipment_bonus = {
+			air_range = 0.08
+			maximum_speed = 0.05
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+	}
+
+	add_trait = {
+		token = TRB_mio_trait_fog_diving_mountain_cas
+		name = TRB_mio_trait_fog_diving_mountain_cas
+		icon = GFX_generic_mio_department_icon_plane_light_combat
+		special_trait_background = yes
+
+		position = { x = 0 y = 1 }
+		relative_position_id = TRB_mio_trait_boztepe_wind_tunnel_rigging
+
+		any_parent = { TRB_mio_trait_boztepe_wind_tunnel_rigging }
+
+		available = {
+			owner = {
+				has_completed_focus = TRB_wings_over_pontic_peaks
+			}
+		}
+
+		equipment_bonus = {
+			air_agility = 0.05
+			air_ground_attack = 0.08
+			naval_strike_attack = 0.05
+		}
+	}
+}

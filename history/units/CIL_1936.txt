@@ -1,0 +1,42 @@
+division_template = {
+	name = "Kilikya Manda Garnizonu"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1. Adana Manda Tümeni"
+		location = 9893
+		division_template = "Kilikya Manda Garnizonu"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.80
+	}
+	division = {
+		name = "2. İskenderun Sahil Garnizonu"
+		location = 11746
+		division_template = "Kilikya Manda Garnizonu"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.80
+	}
+	division = {
+		name = "3. Ayıntab Asayiş Alayı"
+		location = 7620
+		division_template = "Kilikya Manda Garnizonu"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.75
+	}
+	division = {
+		name = "4. Maraş Garnizon Tugayı"
+		location = 6813
+		division_template = "Kilikya Manda Garnizonu"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.75
+	}
+}

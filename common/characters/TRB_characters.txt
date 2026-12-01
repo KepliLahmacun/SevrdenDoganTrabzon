@@ -1,0 +1,402 @@
+characters = {
+	TRB_barutcuzade_ahmet_faik = {
+		name = TRB_barutcuzade_ahmet_faik
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_Europe_Generic_2"
+				small = "GFX_idea_generic_political_advisor_europe_2"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			desc = TRB_barutcuzade_ahmet_faik_desc
+			traits = { TRB_trait_founder_of_muhafaza_i_hukuk }
+			expire = "1950.1.1.1"
+			id = -1
+		}
+	}
+
+	TRB_ali_sukru_bey = {
+		name = TRB_ali_sukru_bey
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_TUR_rauf_orbay"
+				small = "GFX_idea_tur_rauf_orbay"
+			}
+			army = {
+				large = "GFX_portrait_TUR_rauf_orbay"
+				small = "GFX_idea_tur_rauf_orbay"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TRB_ali_sukru_bey_advisor
+			allowed = {
+				original_tag = TRB
+			}
+			available = {
+				NOT = { has_country_leader = { character = TRB_ali_sukru_bey ruling_only = yes } }
+				NOT = { has_government = communism }
+			}
+			traits = { TRB_trait_voice_of_second_group }
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	TRB_kazim_karabekir = {
+		name = TRB_kazim_karabekir
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_kazim_karabekir"
+				small = "GFX_idea_tur_kazim_karabekir"
+			}
+			civilian = {
+				large = "GFX_portrait_tur_kazim_karabekir"
+				small = "GFX_idea_tur_kazim_karabekir"
+			}
+		}
+		field_marshal = {
+			traits = { winter_specialist trait_mountaineer infantry_officer organizer defensive_doctrine }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+			legacy_id = -1
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TRB_kazim_karabekir_army_chief
+			allowed = {
+				original_tag = TRB
+			}
+			available = {
+				NOT = { has_government = democratic }
+			}
+			traits = { army_chief_defensive_2 }
+			cost = 100
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+
+	TRB_yahya_kahya = {
+		name = TRB_yahya_kahya
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_tur_recep_peker"
+				small = "GFX_idea_tur_recep_peker"
+			}
+		}
+		country_leader = {
+			ideology = rexism
+			desc = TRB_yahya_kahya_desc
+			traits = { TRB_trait_iskele_kahyasi }
+			expire = "1955.1.1.1"
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TRB_yahya_kahya_advisor
+			allowed = {
+				original_tag = TRB
+			}
+			available = {
+				NOT = { has_country_leader = { character = TRB_yahya_kahya ruling_only = yes } }
+				NOT = { has_government = communism }
+				NOT = { has_government = democratic }
+			}
+			traits = { war_industrialist }
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+
+	TRB_halil_kut = {
+		name = TRB_halil_kut
+		portraits = {
+			army = {
+				large = "GFX_portrait_TUR_nazmi_solok"
+				small = "GFX_idea_tur_halil_kut"
+			}
+			civilian = {
+				large = "GFX_portrait_TUR_nazmi_solok"
+				small = "GFX_idea_tur_halil_kut"
+			}
+		}
+		corps_commander = {
+			traits = { commando trickster harsh_leader trait_mountaineer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TRB_halil_kut_army_chief
+			allowed = {
+				original_tag = TRB
+			}
+			available = {
+				NOT = { has_government = democratic }
+			}
+			traits = { army_chief_offensive_2 }
+			cost = 100
+			ai_will_do = {
+				factor = 6
+			}
+		}
+	}
+
+	TRB_topal_osman = {
+		name = TRB_topal_osman
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_mustafa_mugali"
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		corps_commander = {
+			traits = { trait_mountaineer ambusher guerilla_fighter }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+		advisor = {
+			slot = high_command
+			ledger = army
+			idea_token = TRB_topal_osman_hc
+			allowed = {
+				original_tag = TRB
+			}
+			available = {
+				NOT = { has_government = democratic }
+			}
+			traits = { army_commando_2 }
+			cost = 100
+			ai_will_do = {
+				factor = 4
+			}
+		}
+	}
+
+	TRB_ipsiz_recep = {
+		name = TRB_ipsiz_recep
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_sukru_okan"
+				small = "GFX_idea_tur_sukru_okan"
+			}
+		}
+		navy_leader = {
+			traits = { blockade_runner seawolf bold }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 2
+			legacy_id = -1
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = TRB_ipsiz_recep_navy_chief
+			allowed = {
+				original_tag = TRB
+			}
+			traits = { navy_chief_commerce_raiding_2 }
+			cost = 100
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	TRB_mustafa_suphi = {
+		name = TRB_mustafa_suphi
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_TUR_sefik_husnu"
+				small = "GFX_idea_tur_sefik_husnu"
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			desc = TRB_mustafa_suphi_desc
+			traits = { TRB_trait_black_sea_revolutionary }
+			expire = "1955.1.1.1"
+			id = -1
+		}
+	}
+
+	TRB_ethem_nejat = {
+		name = TRB_ethem_nejat
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_tur_sevket_sureyya_aydemir"
+				small = "GFX_idea_tur_sevket_sureyya_aydemir"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TRB_ethem_nejat_advisor
+			allowed = {
+				original_tag = TRB
+			}
+			available = {
+				OR = {
+					has_government = communism
+					has_completed_focus = TRB_the_red_dawn_of_trabzon
+				}
+			}
+			traits = { communist_revolutionary }
+			ai_will_do = {
+				factor = 4
+			}
+		}
+	}
+
+	TRB_metropolit_hrisantos = {
+		name = TRB_metropolit_hrisantos
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_gre_konstantinos_demertzis"
+				small = "GFX_idea_gre_father_dimistrios"
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+			desc = TRB_metropolit_hrisantos_desc
+			traits = { TRB_trait_archbishop_diplomat }
+			expire = "1953.1.1.1"
+			id = -1
+		}
+	}
+
+	TRB_hasan_saka = {
+		name = TRB_hasan_saka
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_Europe_Generic_3"
+				small = "GFX_idea_tur_hasan_saka"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TRB_hasan_saka_advisor
+			allowed = {
+				original_tag = TRB
+			}
+			traits = { captain_of_industry }
+			ai_will_do = {
+				factor = 6
+			}
+		}
+	}
+
+	TRB_faik_ahmet_barutcu = {
+		name = TRB_faik_ahmet_barutcu
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_Europe_Generic_1"
+				small = "GFX_idea_generic_political_advisor_europe_1"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TRB_faik_ahmet_barutcu_advisor
+			allowed = {
+				original_tag = TRB
+			}
+			traits = { silent_workhorse }
+			ai_will_do = {
+				factor = 8
+			}
+		}
+	}
+
+	TRB_cevdet_sunay = {
+		name = TRB_cevdet_sunay
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_cemil_cahit_toydemir"
+				small = "GFX_idea_tur_cemil_cahit_toydemir"
+			}
+		}
+		corps_commander = {
+			traits = { artillery_officer trait_mountaineer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+		advisor = {
+			slot = theorist
+			ledger = army
+			idea_token = TRB_cevdet_sunay_theorist
+			allowed = {
+				original_tag = TRB
+			}
+			traits = { military_theorist }
+			cost = 100
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	TRB_eyuboglu_izzet = {
+		name = TRB_eyuboglu_izzet
+		portraits = {
+			army = {
+				large = "GFX_portrait_tur_hayrullah_fisek"
+				small = "GFX_idea_generic_army_europe_3"
+			}
+		}
+		advisor = {
+			slot = high_command
+			ledger = army
+			idea_token = TRB_eyuboglu_izzet_hc
+			allowed = {
+				original_tag = TRB
+			}
+			traits = { army_logistics_2 }
+			cost = 100
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	TRB_tayyareci_vecchi_kolu = {
+		name = TRB_tayyareci_vecchi_kolu
+		portraits = {
+			army = {
+				large = "GFX_portrait_TUR_vecihi_hurkus"
+				small = "GFX_idea_tur_vecihi_hurkus"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TRB_tayyareci_vecchi_kolu_air
+			allowed = {
+				original_tag = TRB
+			}
+			traits = { air_chief_ground_support_2 }
+			cost = 100
+			ai_will_do = {
+				factor = 4
+			}
+		}
+	}
+}

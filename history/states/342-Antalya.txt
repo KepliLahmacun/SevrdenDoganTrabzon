@@ -1,0 +1,32 @@
+state = {
+	id = 342
+	name = "STATE_342"
+	manpower = 362689
+	resources = {
+		chromium = 35
+	}
+	state_category = town
+
+	history = {
+		owner = ANT
+		add_core_of = ANT
+		add_core_of = TUR
+		victory_points = {
+			1005 10
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 2
+			arms_factory = 1
+			1005 = {
+				naval_base = 4
+			}
+		}
+	}
+
+	provinces = {
+		1005 1119 9941 10122 11917 12013 12016 12096
+	}
+
+	local_supplies = 7.0
+}

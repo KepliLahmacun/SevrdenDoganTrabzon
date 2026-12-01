@@ -1,0 +1,54 @@
+TRB_historical_milli_direnis_plan = {
+	name = "Trabzon Millî Direniş Planı"
+	desc = "Trabzon Muhafaza-i Hukuk Cemiyeti Ankara ile birleşerek Sevr düzenini yıkar."
+
+	allowed = {
+		original_tag = TRB
+	}
+	enable = {
+		OR = {
+			is_historical_focus_on = yes
+			has_country_flag = TRB_path_milli_direnis_chosen
+		}
+	}
+	abort = {
+		OR = {
+			has_country_flag = TRB_path_ittihat_chosen
+			has_country_flag = TRB_path_soviet_chosen
+			has_country_flag = TRB_path_pontus_chosen
+		}
+	}
+
+	ai_national_focuses = {
+		TRB_the_1936_trabzon_congress
+		TRB_audit_the_mountain_arsenals
+		TRB_fate_of_the_coastal_councils
+		TRB_banner_of_milli_direnis
+		TRB_rehabilitate_trabzon_harbor
+		TRB_second_group_assembly_in_trabzon
+		TRB_rearm_the_fifteenth_corps
+		TRB_general_staff_of_boztepe
+		TRB_fortify_zigana_and_kop_passes
+		TRB_rize_tea_and_hazelnut_cooperatives
+		TRB_gumushane_chrome_and_copper_mines
+		TRB_pierce_the_zigana_tunnel
+		TRB_secret_envoys_to_samsun_and_ankara
+		TRB_macka_arms_workshops
+		TRB_black_sea_merchant_marine
+		TRB_trabzon_sultani_and_technical_school
+		TRB_march_on_erzurum_and_kars
+		TRB_shatter_the_southern_mandates
+		TRB_reclaim_smyrna_and_the_straits
+		TRB_tear_up_sevres_in_ankara
+	}
+
+	ai_strategy = {
+		type = prepare_for_war
+		id = "ARM"
+		value = 100
+	}
+	ai_strategy = {
+		type = garrison
+		value = 25
+	}
+}

@@ -1,0 +1,36 @@
+state = {
+	id = 1084
+	name = "STATE_1084"
+	manpower = 295000
+	resources = {
+		steel = 6
+	}
+	state_category = town
+
+	history = {
+		owner = ARM
+		add_core_of = ARM
+		add_core_of = TUR
+		add_core_of = TRB
+		victory_points = {
+			11853 10
+		}
+		victory_points = {
+			6976 2
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 1
+			11853 = {
+				bunker = 1
+			}
+		}
+	}
+
+	provinces = {
+		6976 6991 11853
+	}
+
+	local_supplies = 5.0
+}

@@ -1,0 +1,915 @@
+ideas = {
+	country = {
+		### TRABZON STARTING SPIRITS ###
+		TRB_spirit_last_bastion_of_defiance = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_mountain_defensive_training
+			modifier = {
+				army_core_defence_factor = 0.15
+				surrender_limit = 0.15
+				max_dig_in = 3
+				war_support_factor = 0.10
+			}
+		}
+
+		TRB_spirit_fractured_trabzon_council = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				political_power_gain = -0.20
+				stability_factor = -0.10
+				command_power_gain_mult = -0.15
+			}
+		}
+
+		TRB_spirit_blockaded_port_economy = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_economic_crisis
+			modifier = {
+				consumer_goods_factor = 0.15
+				production_speed_buildings_factor = -0.10
+				min_export = -0.10
+				trade_opinion_factor = -0.25
+			}
+		}
+
+		### CONGRESS RESOLUTION SPIRITS ###
+		TRB_spirit_muhafaza_i_hukuk_compact = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_constitutional_guarantees
+			modifier = {
+				political_power_gain = 0.10
+				stability_factor = 0.05
+				neutrality_drift = 0.03
+			}
+		}
+
+		TRB_spirit_kayikcilar_martial_rule = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_fascism_drift_2
+			modifier = {
+				war_support_factor = 0.10
+				fascism_drift = 0.05
+				mobilization_speed = 0.15
+			}
+		}
+
+		TRB_spirit_trabzon_workers_soviet = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_communism_drift_bonus
+			modifier = {
+				stability_factor = 0.05
+				communism_drift = 0.06
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		TRB_spirit_pontic_autonomous_charter = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_democratic_drift_bonus
+			modifier = {
+				stability_factor = 0.08
+				democratic_drift = 0.06
+				trade_opinion_factor = 0.25
+			}
+		}
+
+		### PATH 1: MILLI DIRENIS ###
+		TRB_spirit_second_group_assembly = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_kemalist_neutrality
+			modifier = {
+				political_power_factor = 0.12
+				stability_factor = 0.10
+				compliance_gain = 0.03
+			}
+		}
+
+		TRB_spirit_kuvayi_milliye_mobilization = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_kemalist_officers
+			modifier = {
+				conscription = 0.02
+				army_core_attack_factor = 0.10
+				army_core_defence_factor = 0.15
+				land_reinforce_rate = 0.03
+			}
+		}
+
+		TRB_spirit_misak_i_milli_triumphant = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_legacy_of_ataturk
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.15
+				war_support_factor = 0.15
+				army_attack_factor = 0.08
+				army_defence_factor = 0.08
+			}
+		}
+
+		### PATH 2: ITTIHATCI KALE ###
+		TRB_spirit_teskilati_mahsusa_cells = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_spy_coup
+			modifier = {
+				resistance_target_on_our_occupied_states = 0.20
+				army_speed_factor = 0.05
+				command_power_gain_mult = 0.20
+			}
+		}
+
+		TRB_spirit_fedai_revenge_oath = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_golden_age_of_the_wolf
+			modifier = {
+				conscription = 0.025
+				army_attack_factor = 0.12
+				breakthrough_factor = 0.10
+				justify_war_goal_time = -0.35
+			}
+		}
+
+		TRB_spirit_eternal_ittihat_state = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_victors_of_ww1
+			modifier = {
+				war_support_factor = 0.15
+				industrial_capacity_factory = 0.12
+				conscription = 0.03
+				army_org_factor = 0.08
+			}
+		}
+
+		### PATH 3: KAFKAS SURASI ###
+		TRB_spirit_baku_congress_vanguard = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_communist_army
+			modifier = {
+				conscription = 0.02
+				army_morale_factor = 0.10
+				communism_drift = 0.04
+				supply_consumption_factor = -0.08
+			}
+		}
+
+		TRB_spirit_soviet_black_sea_aid = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_arms_factory_factor = 0.12
+				license_purchase_cost = -0.50
+			}
+		}
+
+		TRB_spirit_peoples_union_of_anatolia = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_kemalism_with_socialist_characteristics
+			modifier = {
+				stability_factor = 0.12
+				production_factory_efficiency_gain_factor = 0.10
+				non_core_manpower = 0.10
+				research_speed_factor = 0.05
+			}
+		}
+
+		### PATH 4: PONTUS RESTORASYONU ###
+		TRB_spirit_sumela_cultural_accord = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = gre_venerate_the_ancient_hellenes
+			modifier = {
+				stability_factor = 0.10
+				non_core_manpower = 0.12
+				resistance_growth = -0.20
+			}
+		}
+
+		TRB_spirit_entente_maritime_commerce = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_foreign_capital
+			modifier = {
+				consumer_goods_factor = -0.10
+				production_speed_industrial_complex_factor = 0.12
+				production_speed_dockyard_factor = 0.15
+				convoy_retreat_speed = 0.15
+			}
+		}
+
+		TRB_spirit_pontic_armenian_confederation_spirit = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_pp_unity_bonus
+			modifier = {
+				political_power_factor = 0.12
+				army_defence_factor = 0.10
+				conscription_factor = 0.15
+				democratic_acceptance = 50
+			}
+		}
+
+		### ECONOMY & MILITARY SPIRITS ###
+		TRB_spirit_smuggler_port_economy = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_convoys
+			modifier = {
+				consumer_goods_factor = 0.05
+				convoy_escort_efficiency = 0.10
+			}
+		}
+
+		TRB_spirit_thriving_black_sea_emporium = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_balkan_central_bank
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_buildings_factor = 0.10
+				global_building_slots_factor = 0.15
+			}
+		}
+
+		TRB_spirit_zigana_industrial_corridor = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_railroads
+			modifier = {
+				production_speed_infrastructure_factor = 0.20
+				local_resources_factor = 0.15
+				industrial_capacity_factory = 0.08
+			}
+		}
+
+		TRB_spirit_zigana_mountain_corps = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_mountain_warfare
+			modifier = {
+				special_forces_cap = 0.15
+				special_forces_attack_factor = 0.10
+				special_forces_defence_factor = 0.10
+				winter_attrition_factor = -0.25
+			}
+		}
+
+		TRB_spirit_black_sea_taka_flotilla = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_coastal_navy
+			modifier = {
+				industrial_capacity_dockyard = 0.15
+				convoy_raiding_efficiency_factor = 0.15
+				naval_speed_factor = 0.08
+				mines_planting_by_fleets_factor = 0.20
+			}
+		}
+
+		TRB_spirit_boztepe_sky_watch = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_gok_okulu
+			modifier = {
+				air_weather_penalty = -0.20
+				air_home_defence_factor = 0.15
+				air_cas_present_factor = 0.10
+			}
+		}
+
+		TRB_spirit_active_smuggling_run = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_supply_line
+			modifier = {
+				weekly_manpower = 150
+				fuel_gain_factor = 0.15
+			}
+		}
+
+		TRB_spirit_zigana_fortress_vigilance = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_fortify_the_borders
+			modifier = {
+				production_speed_bunker_factor = 0.25
+				max_dig_in = 2
+			}
+		}
+
+		### OTHER SEVRES TAG SPIRITS ###
+		TUR_sevres_army_restrictions = {
+			allowed = {
+				original_tag = TUR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_disorganised_armed_forces
+			modifier = {
+				conscription_factor = -0.40
+				training_time_factor = 0.25
+				industrial_capacity_factory = -0.20
+				max_planning = -0.15
+			}
+		}
+
+		TUR_allied_financial_commission = {
+			allowed = {
+				original_tag = TUR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_odpa
+			modifier = {
+				consumer_goods_factor = 0.20
+				political_power_gain = -0.20
+				min_export = 0.15
+			}
+		}
+
+		TUR_underground_national_pact = {
+			allowed = {
+				original_tag = TUR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_kemalist_army_officers_limited_power_loyal
+			modifier = {
+				army_core_defence_factor = 0.15
+				war_support_factor = 0.10
+				conscription_factor = 0.20
+			}
+		}
+
+		IBS_international_straits_regime = {
+			allowed = {
+				original_tag = IBS
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_the_london_naval_treaty
+			modifier = {
+				ai_get_ally_desire_factor = -200
+				ai_join_ally_desire_factor = -200
+				enemy_justify_war_goal_time = 0.50
+				trade_opinion_factor = 0.50
+				stability_factor = 0.20
+			}
+		}
+
+		ARM_wilsonian_overextension = {
+			allowed = {
+				original_tag = ARM
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_army_problems
+			modifier = {
+				stability_factor = -0.15
+				conscription_factor = -0.20
+				resistance_target = 0.15
+				consumer_goods_factor = 0.10
+			}
+		}
+
+		CIL_french_mandate_garrison = {
+			allowed = {
+				original_tag = CIL
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_foreign_capital
+			modifier = {
+				stability_factor = -0.10
+				conscription_factor = -0.25
+				local_resources_factor = 0.15
+			}
+		}
+
+		ANT_italian_concession_zone = {
+			allowed = {
+				original_tag = ANT
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_exploit_mines
+			modifier = {
+				stability_factor = -0.10
+				conscription_factor = -0.25
+				local_resources_factor = 0.20
+			}
+		}
+
+		### EXPANDED SEVRES & ESCALATION SPIRITS ###
+		TRB_spirit_entente_trade_embargo = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_economic_crisis
+			modifier = {
+				consumer_goods_factor = 0.10
+				trade_opinion_factor = -0.35
+				min_export = -0.10
+			}
+		}
+
+		TRB_spirit_lausanne_sovereignty = {
+			allowed = {
+				original_tag = TRB
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_victors_of_ww1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.15
+				consumer_goods_factor = -0.10
+				trade_opinion_factor = 0.35
+			}
+		}
+
+		TUR_kuvayi_milliye_reawakening = {
+			allowed = {
+				original_tag = TUR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = tur_kemalist_officers
+			modifier = {
+				conscription = 0.02
+				army_core_attack_factor = 0.12
+				army_core_defence_factor = 0.12
+				mobilization_speed = 0.20
+			}
+		}
+
+		TUR_ankara_supreme_mobilization = {
+			allowed = {
+				original_tag = TUR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_manpower_bonus
+			modifier = {
+				industrial_capacity_factory = 0.15
+				conscription = 0.025
+				war_support_factor = 0.15
+				surrender_limit = 0.15
+			}
+		}
+
+		ARM_turkish_guerrilla_unrest = {
+			allowed = {
+				original_tag = ARM
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = chi_war_of_resistance
+			modifier = {
+				stability_factor = -0.10
+				war_support_factor = -0.10
+				army_speed_factor = -0.10
+				attrition = 0.08
+			}
+		}
+
+		ARM_dashnak_garrison_state = {
+			allowed = {
+				original_tag = ARM
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_fascism_drift_2
+			modifier = {
+				conscription = 0.02
+				army_attack_factor = 0.10
+				resistance_damage_to_garrison = -0.25
+				fascism_drift = 0.04
+			}
+		}
+
+		ARM_transcaucasian_trade_compact = {
+			allowed = {
+				original_tag = ARM
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_foreign_capital
+			modifier = {
+				consumer_goods_factor = -0.10
+				production_speed_buildings_factor = 0.12
+				stability_factor = 0.10
+				democratic_drift = 0.04
+			}
+		}
+
+		IBS_multinational_garrison_friction = {
+			allowed = {
+				original_tag = IBS
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				command_power_gain_mult = -0.20
+				army_org_factor = -0.10
+				political_power_gain = -0.15
+			}
+		}
+
+		IBS_allied_iron_blockade = {
+			allowed = {
+				original_tag = IBS
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_coastal_navy
+			modifier = {
+				army_core_defence_factor = 0.15
+				convoy_escort_efficiency = 0.25
+				production_speed_coastal_bunker_factor = 0.25
+			}
+		}
+
+		IBS_straits_free_port_prosperity = {
+			allowed = {
+				original_tag = IBS
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_flexible_foreign_policy2
+			modifier = {
+				consumer_goods_factor = -0.12
+				production_speed_industrial_complex_factor = 0.15
+				stability_factor = 0.10
+			}
+		}
+
+		CIL_kuvayi_milliye_ambushes = {
+			allowed = {
+				original_tag = CIL
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = chi_war_of_resistance
+			modifier = {
+				stability_factor = -0.10
+				army_org_factor = -0.08
+				supply_consumption_factor = 0.10
+			}
+		}
+
+		ANT_efe_and_yoruk_raids = {
+			allowed = {
+				original_tag = ANT
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = chi_war_of_resistance
+			modifier = {
+				stability_factor = -0.10
+				army_speed_factor = -0.08
+				attrition = 0.08
+			}
+		}
+
+		SEV_colonial_pacification_drive = {
+			allowed = {
+				OR = {
+					original_tag = CIL
+					original_tag = ANT
+				}
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_oppression
+			modifier = {
+				resistance_damage_to_garrison = -0.25
+				conscription = 0.015
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		SEV_local_notables_compromise = {
+			allowed = {
+				OR = {
+					original_tag = CIL
+					original_tag = ANT
+				}
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_constitutional_guarantees
+			modifier = {
+				stability_factor = 0.12
+				consumer_goods_factor = -0.08
+				non_core_manpower = 0.15
+			}
+		}
+
+		KUR_tribal_confederacy_autonomy = {
+			allowed = {
+				original_tag = KUR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_morale_bonus
+			modifier = {
+				army_core_defence_factor = 0.12
+				political_power_gain = -0.10
+				cavalry_attack_factor = 0.10
+				cavalry_defence_factor = 0.10
+			}
+		}
+
+		KUR_mountain_cavalry_levies = {
+			allowed = {
+				original_tag = KUR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_manpower_bonus
+			modifier = {
+				conscription = 0.025
+				cavalry_attack_factor = 0.12
+				special_forces_cap = 0.10
+			}
+		}
+
+		KUR_mesopotamian_oil_and_arms_pact = {
+			allowed = {
+				original_tag = KUR
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_foreign_capital
+			modifier = {
+				industrial_capacity_factory = 0.12
+				production_speed_buildings_factor = 0.10
+				consumer_goods_factor = -0.08
+			}
+		}
+	}
+
+	naval_manufacturer = {
+		designer = yes
+
+		TRB_trabzon_tersanesi_designer = {
+			allowed = {
+				original_tag = TRB
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			picture = generic_naval_manufacturer_2
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+			traits = { raiding_fleet_naval_manufacturer }
+		}
+	}
+
+	materiel_manufacturer = {
+		designer = yes
+
+		TRB_surmene_silah_designer = {
+			allowed = {
+				original_tag = TRB
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			picture = generic_infantry_equipment_manufacturer_2
+			research_bonus = {
+				infantry_weapons = 0.15
+			}
+			traits = { infantry_equipment_manufacturer }
+		}
+
+		TRB_macka_tophane_designer = {
+			allowed = {
+				original_tag = TRB
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			picture = generic_artillery_manufacturer_2
+			research_bonus = {
+				artillery = 0.15
+			}
+			traits = { artillery_manufacturer }
+		}
+	}
+
+	aircraft_manufacturer = {
+		designer = yes
+
+		TRB_boztepe_tayyare_designer = {
+			allowed = {
+				original_tag = TRB
+				NOT = { has_dlc = "Arms Against Tyranny" }
+			}
+			picture = generic_air_manufacturer_2
+			research_bonus = {
+				air_equipment = 0.15
+			}
+			traits = { light_aircraft_manufacturer }
+		}
+	}
+}

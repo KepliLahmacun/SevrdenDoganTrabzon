@@ -1,0 +1,30 @@
+opinion_modifiers = {
+	TRB_sevres_partition_hatred = {
+		value = -60
+	}
+	TRB_ankara_trabzon_brotherhood = {
+		value = 50
+	}
+	TRB_ankara_trabzon_rivalry = {
+		value = -40
+	}
+	TRB_soviet_black_sea_comradeship = {
+		value = 60
+	}
+	TRB_soviet_trade_accord = {
+		trade = yes
+		value = 40
+	}
+	TRB_pontic_armenian_entente = {
+		value = 65
+	}
+	TRB_hellenic_pontic_ties = {
+		value = 50
+	}
+	TRB_entente_straits_guarantor = {
+		value = 35
+	}
+	TRB_ittihatci_revanchism = {
+		value = -50
+	}
+}

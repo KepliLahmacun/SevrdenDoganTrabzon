@@ -1,0 +1,255 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					FRA = { exists = yes }
+					CIL = { exists = yes }
+				}
+				CIL = {
+					set_politics = {
+						ruling_party = democratic
+						last_election = "1935.1.1"
+						election_frequency = 48
+						elections_allowed = no
+					}
+					set_popularities = {
+						democratic = 45
+						neutrality = 35
+						communism = 10
+						fascism = 10
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					ITA = { exists = yes }
+					ANT = { exists = yes }
+				}
+				ANT = {
+					set_politics = {
+						ruling_party = fascism
+						last_election = "1935.1.1"
+						election_frequency = 48
+						elections_allowed = no
+					}
+					set_popularities = {
+						fascism = 55
+						neutrality = 30
+						democratic = 10
+						communism = 5
+					}
+				}
+			}
+
+			if = {
+				limit = { IBS = { exists = yes } }
+				if = {
+					limit = { ENG = { exists = yes } }
+					ENG = { give_guarantee = IBS }
+					IBS = { give_military_access = ENG }
+				}
+				if = {
+					limit = { FRA = { exists = yes } }
+					FRA = { give_guarantee = IBS }
+					IBS = { give_military_access = FRA }
+				}
+				if = {
+					limit = { ITA = { exists = yes } }
+					ITA = { give_guarantee = IBS }
+					IBS = { give_military_access = ITA }
+				}
+				if = {
+					limit = { GRE = { exists = yes } }
+					IBS = { give_military_access = GRE }
+				}
+			}
+
+			if = {
+				limit = { TUR = { exists = yes } }
+				if = {
+					limit = { ROM = { exists = yes } }
+					ROM = {
+						diplomatic_relation = {
+							country = TUR
+							relation = guarantee
+							active = no
+						}
+						remove_opinion_modifier = {
+							target = TUR
+							modifier = BFTB_balkan_pact_ally
+						}
+					}
+				}
+				if = {
+					limit = { GRE = { exists = yes } }
+					GRE = {
+						remove_opinion_modifier = {
+							target = TUR
+							modifier = BFTB_balkan_pact_ally
+						}
+					}
+				}
+				if = {
+					limit = { YUG = { exists = yes } }
+					YUG = {
+						remove_opinion_modifier = {
+							target = TUR
+							modifier = BFTB_balkan_pact_ally
+						}
+					}
+				}
+				if = {
+					limit = { BUL = { exists = yes } }
+					BUL = {
+						remove_opinion_modifier = {
+							target = TUR
+							modifier = BFTB_incongruous_neighbors
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = { TRB = { exists = yes } }
+				TRB = {
+					if = {
+						limit = { ARM = { exists = yes } }
+						add_opinion_modifier = {
+							target = ARM
+							modifier = TRB_sevres_partition_hatred
+						}
+					}
+					if = {
+						limit = { GRE = { exists = yes } }
+						add_opinion_modifier = {
+							target = GRE
+							modifier = TRB_sevres_partition_hatred
+						}
+					}
+					country_event = { id = trb_events.1 days = 2 }
+				}
+			}
+		}
+	}
+
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						ROOT = { original_tag = TRB }
+						ROOT = { original_tag = TUR }
+						FROM = { original_tag = TRB }
+						FROM = { original_tag = TUR }
+					}
+					OR = {
+						ROOT = { original_tag = ARM }
+						ROOT = { original_tag = KUR }
+						ROOT = { original_tag = CIL }
+						ROOT = { original_tag = ANT }
+						ROOT = { original_tag = IBS }
+						ROOT = { original_tag = GRE }
+						FROM = { original_tag = ARM }
+						FROM = { original_tag = KUR }
+						FROM = { original_tag = CIL }
+						FROM = { original_tag = ANT }
+						FROM = { original_tag = IBS }
+						FROM = { original_tag = GRE }
+					}
+				}
+				TRB = {
+					if = {
+						limit = { exists = yes }
+						add_to_variable = { TRB_sevres_escalation_var = 12 }
+						TRB_check_sevres_escalation_thresholds_effect = yes
+					}
+				}
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						ROOT = { original_tag = TRB }
+						ROOT = { original_tag = TUR }
+					}
+				}
+				if = {
+					limit = {
+						FROM.FROM = { state = 1084 }
+						NOT = { has_global_flag = TRB_liberated_erzurum_flag }
+					}
+					set_global_flag = TRB_liberated_erzurum_flag
+					TRB = {
+						if = {
+							limit = { exists = yes }
+							add_to_variable = { TRB_sevres_escalation_var = 10 }
+							TRB_check_sevres_escalation_thresholds_effect = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						FROM.FROM = { state = 344 }
+						NOT = { has_global_flag = TRB_liberated_adana_flag }
+					}
+					set_global_flag = TRB_liberated_adana_flag
+					TRB = {
+						if = {
+							limit = { exists = yes }
+							add_to_variable = { TRB_sevres_escalation_var = 12 }
+							TRB_check_sevres_escalation_thresholds_effect = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						FROM.FROM = { state = 342 }
+						NOT = { has_global_flag = TRB_liberated_antalya_flag }
+					}
+					set_global_flag = TRB_liberated_antalya_flag
+					TRB = {
+						if = {
+							limit = { exists = yes }
+							add_to_variable = { TRB_sevres_escalation_var = 12 }
+							TRB_check_sevres_escalation_thresholds_effect = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						FROM.FROM = { state = 339 }
+						NOT = { has_global_flag = TRB_liberated_izmir_flag }
+					}
+					set_global_flag = TRB_liberated_izmir_flag
+					TRB = {
+						if = {
+							limit = { exists = yes }
+							add_to_variable = { TRB_sevres_escalation_var = 15 }
+							TRB_check_sevres_escalation_thresholds_effect = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						FROM.FROM = { state = 797 }
+						NOT = { has_global_flag = TRB_liberated_istanbul_flag }
+					}
+					set_global_flag = TRB_liberated_istanbul_flag
+					TRB = {
+						if = {
+							limit = { exists = yes }
+							add_to_variable = { TRB_sevres_escalation_var = 18 }
+							TRB_check_sevres_escalation_thresholds_effect = yes
+						}
+					}
+				}
+			}
+		}
+	}
+}

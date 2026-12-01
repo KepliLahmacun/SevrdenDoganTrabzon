@@ -1,0 +1,542 @@
+focus_tree = {
+	id = TUR_sevres_survival_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = TUR
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1250 }
+
+	focus = {
+		id = TUR_sevres_emergency_divan
+		icon = GFX_focus_generic_improve_the_administration
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_sevres_emergency_divan"
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = TUR_negotiate_debt_moratorium
+		icon = GFX_focus_generic_concessions
+		x = 3
+		y = 1
+		cost = 8
+		prerequisite = { focus = TUR_sevres_emergency_divan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_negotiate_debt_moratorium"
+			if = {
+				limit = { has_idea = TUR_allied_financial_commission }
+				remove_ideas = TUR_allied_financial_commission
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = TUR_secret_gendarmerie_cadres
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 7
+		y = 1
+		cost = 8
+		prerequisite = { focus = TUR_sevres_emergency_divan }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_secret_gendarmerie_cadres"
+			army_experience = 25
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1000
+				producer = TUR
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_ankara_eskisehir_rail_repair
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 3
+		y = 2
+		cost = 8
+		prerequisite = { focus = TUR_negotiate_debt_moratorium }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_ankara_eskisehir_rail_repair"
+			49 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_fortify_sakarya_and_samsun
+		icon = GFX_goal_generic_fortify_city
+		x = 7
+		y = 2
+		cost = 8
+		prerequisite = { focus = TUR_secret_gendarmerie_cadres }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_fortify_sakarya_and_samsun"
+			49 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 11747
+						instant_build = yes
+					}
+				}
+			}
+			355 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						province = 11881
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_the_trabzon_question
+		icon = GFX_focus_TUR_reconfigure_turkish_foreign_policy
+		x = 5
+		y = 3
+		cost = 8
+		prerequisite = { focus = TUR_ankara_eskisehir_rail_repair }
+		prerequisite = { focus = TUR_fortify_sakarya_and_samsun }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				date < 1937.2.1
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_the_trabzon_question"
+			if = {
+				limit = {
+					TRB = {
+						exists = yes
+						has_government = neutrality
+					}
+				}
+				add_opinion_modifier = {
+					target = TRB
+					modifier = TRB_ankara_trabzon_brotherhood
+				}
+			}
+			else = {
+				add_war_support = 0.10
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_inebolu_smuggling_corridor
+		icon = GFX_focus_generic_black_sea_focus
+		x = 1
+		y = 4
+		cost = 8
+		prerequisite = { focus = TUR_ankara_eskisehir_rail_repair }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_inebolu_smuggling_corridor"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 750
+				producer = TUR
+			}
+			356 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			355 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_central_anatolian_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 3
+		y = 4
+		cost = 10
+		prerequisite = { focus = TUR_the_trabzon_question }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_central_anatolian_workshops"
+			348 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_revive_the_national_pact_spirit
+		icon = GFX_focus_generic_military_mission
+		x = 7
+		y = 4
+		cost = 10
+		prerequisite = { focus = TUR_the_trabzon_question }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 16
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_revive_the_national_pact_spirit"
+			add_ideas = TUR_underground_national_pact
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = TUR_fevzi_pasa_general_staff_plan
+		icon = GFX_focus_generic_military_academy
+		x = 9
+		y = 4
+		cost = 8
+		prerequisite = { focus = TUR_fortify_sakarya_and_samsun }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_fevzi_pasa_general_staff_plan"
+			army_experience = 30
+			add_ideas = TUR_kuvayi_milliye_reawakening
+			add_doctrine_cost_reduction = {
+				name = TUR_fevzi_pasa_general_staff_plan
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_yahsihan_ordnance_depots
+		icon = GFX_goal_generic_army_artillery2
+		x = 1
+		y = 5
+		cost = 8
+		prerequisite = { focus = TUR_inebolu_smuggling_corridor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 13
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_yahsihan_ordnance_depots"
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 150
+				producer = TUR
+			}
+			49 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_break_the_disarmament_clauses
+		icon = GFX_focus_generic_combined_arms
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = TUR_central_anatolian_workshops }
+		prerequisite = { focus = TUR_revive_the_national_pact_spirit }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 0
+				date < 1937.8.1
+				has_war = no
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_break_the_disarmament_clauses"
+			if = {
+				limit = { has_idea = TUR_sevres_army_restrictions }
+				remove_ideas = TUR_sevres_army_restrictions
+			}
+			if = {
+				limit = { has_idea = disarmed_nation }
+				swap_ideas = {
+					remove_idea = disarmed_nation
+					add_idea = limited_conscription
+				}
+			}
+			hidden_effect = {
+				TRB = {
+					TRB_add_sevres_escalation_5_effect = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_arm_the_irregular_efes
+		icon = GFX_focus_generic_commonwealth_build_infantry
+		x = 9
+		y = 5
+		cost = 8
+		prerequisite = { focus = TUR_fevzi_pasa_general_staff_plan }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 13
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_arm_the_irregular_efes"
+			add_war_support = 0.08
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1000
+				producer = TUR
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_defend_the_anatolian_heartland
+		icon = GFX_focus_generic_home_defense
+		x = 5
+		y = 6
+		cost = 10
+		prerequisite = { focus = TUR_break_the_disarmament_clauses }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 18
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_defend_the_anatolian_heartland"
+			49 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"6. Sakarya Müdafaa Tümeni\" division_template = \"Anadolu Jandarma Tümeni\" start_experience_factor = 0.35"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"7. Kızılırmak Tümeni\" division_template = \"Anadolu Jandarma Tümeni\" start_experience_factor = 0.35"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_hand_in_hand_with_trabzon
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 3
+		y = 7
+		cost = 8
+		prerequisite = { focus = TUR_defend_the_anatolian_heartland }
+		mutually_exclusive = { focus = TUR_ankara_supreme_leadership }
+		available = {
+			TRB = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				TRB = {
+					NOT = { has_government = neutrality }
+				}
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_hand_in_hand_with_trabzon"
+			add_ideas = TUR_ankara_supreme_mobilization
+			if = {
+				limit = { TRB = { exists = yes } }
+				TRB = { country_event = { id = trb_events.70 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_ankara_supreme_leadership
+		icon = GFX_focus_TUR_ratify_the_six_arrows
+		x = 7
+		y = 7
+		cost = 8
+		prerequisite = { focus = TUR_defend_the_anatolian_heartland }
+		mutually_exclusive = { focus = TUR_hand_in_hand_with_trabzon }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				TRB = { has_government = neutrality }
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_ankara_supreme_leadership"
+			add_ideas = TUR_ankara_supreme_mobilization
+			add_political_power = 120
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = TUR_liberate_adalia_and_cilicia
+		icon = GFX_goal_generic_major_war
+		x = 3
+		y = 8
+		cost = 10
+		prerequisite = { focus = TUR_hand_in_hand_with_trabzon focus = TUR_ankara_supreme_leadership }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 0
+				date < 1938.6.1
+			}
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_liberate_adalia_and_cilicia"
+			if = {
+				limit = { CIL = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = CIL
+					generator = { 344 345 349 }
+				}
+			}
+			if = {
+				limit = { ANT = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = ANT
+					generator = { 342 343 346 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_march_for_smyrna_and_constantinople
+		icon = GFX_focus_TUR_the_montreux_convention
+		x = 7
+		y = 8
+		cost = 10
+		prerequisite = { focus = TUR_hand_in_hand_with_trabzon focus = TUR_ankara_supreme_leadership }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				date < 1938.10.1
+			}
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TUR_march_for_smyrna_and_constantinople"
+			if = {
+				limit = { GRE = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = GRE
+					generator = { 339 341 }
+				}
+			}
+			if = {
+				limit = { IBS = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = IBS
+					generator = { 797 340 }
+				}
+			}
+		}
+	}
+}

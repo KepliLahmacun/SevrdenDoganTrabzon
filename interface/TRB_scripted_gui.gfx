@@ -1,0 +1,18 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_TRB_smuggling_panel_bg"
+		texturefile = "gfx/interface/trb_gui/trb_smuggling_panel_bg.tga"
+	}
+
+	progressbartype = {
+		name = "GFX_TRB_escalation_bar"
+		color = { 1.0 1.0 1.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/trb_gui/trb_escalation_bar_fill.tga"
+		textureFile2 = "gfx/interface/trb_gui/trb_escalation_bar_bg.tga"
+		size = { x = 320 y = 20 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+		steps = 100
+	}
+}

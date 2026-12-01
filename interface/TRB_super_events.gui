@@ -1,0 +1,56 @@
+guiTypes = {
+	containerWindowType = {
+		name = "trb_super_event_window"
+		position = { x = 0 y = 0 }
+		size = { width = 540 height = 490 }
+		orientation = CENTER
+		origo = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_TRB_se_frame_bg"
+		}
+
+		iconType = {
+			name = "trb_se_image"
+			spriteType = "GFX_TRB_se_1_misak"
+			position = { x = 41 y = 58 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "trb_se_title"
+			position = { x = 30 y = 21 }
+			font = "hoi_24header"
+			text = "[GetTRBSuperEventTitle]"
+			format = center
+			maxWidth = 480
+			maxHeight = 28
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "trb_se_quote"
+			position = { x = 38 y = 334 }
+			font = "hoi_16mbs"
+			text = "[GetTRBSuperEventQuote]"
+			format = center
+			maxWidth = 464
+			maxHeight = 92
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "trb_se_dismiss_btn"
+			position = { x = 159 y = 441 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "[GetTRBSuperEventButton]"
+			clicksound = click_close
+			shortcut = "RETURN"
+		}
+	}
+}

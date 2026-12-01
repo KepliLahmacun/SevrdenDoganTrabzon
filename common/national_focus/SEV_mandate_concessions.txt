@@ -1,0 +1,217 @@
+focus_tree = {
+	id = SEV_mandate_concessions_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			OR = {
+				tag = CIL
+				tag = ANT
+			}
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = SEV_governor_generals_dispatch
+		icon = GFX_focus_generic_improve_the_administration
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed SEV_governor_generals_dispatch"
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = SEV_secure_mersin_and_antalya_ports
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 3
+		y = 1
+		cost = 8
+		prerequisite = { focus = SEV_governor_generals_dispatch }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed SEV_secure_mersin_and_antalya_ports"
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SEV_taurus_gendarmerie_outposts
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 7
+		y = 1
+		cost = 8
+		prerequisite = { focus = SEV_governor_generals_dispatch }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed SEV_taurus_gendarmerie_outposts"
+			army_experience = 25
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1000
+			}
+		}
+	}
+
+	focus = {
+		id = SEV_crush_the_mountain_bands
+		icon = GFX_goal_generic_fortify_city
+		x = 3
+		y = 2
+		cost = 8
+		prerequisite = { focus = SEV_secure_mersin_and_antalya_ports }
+		prerequisite = { focus = SEV_taurus_gendarmerie_outposts }
+		mutually_exclusive = { focus = SEV_conciliate_the_local_notables }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed SEV_crush_the_mountain_bands"
+			if = {
+				limit = { has_idea = CIL_kuvayi_milliye_ambushes }
+				remove_ideas = CIL_kuvayi_milliye_ambushes
+			}
+			if = {
+				limit = { has_idea = ANT_efe_and_yoruk_raids }
+				remove_ideas = ANT_efe_and_yoruk_raids
+			}
+			add_ideas = SEV_colonial_pacification_drive
+		}
+	}
+
+	focus = {
+		id = SEV_conciliate_the_local_notables
+		icon = GFX_focus_generic_concessions
+		x = 7
+		y = 2
+		cost = 8
+		prerequisite = { focus = SEV_secure_mersin_and_antalya_ports }
+		prerequisite = { focus = SEV_taurus_gendarmerie_outposts }
+		mutually_exclusive = { focus = SEV_crush_the_mountain_bands }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed SEV_conciliate_the_local_notables"
+			if = {
+				limit = { has_idea = CIL_kuvayi_milliye_ambushes }
+				remove_ideas = CIL_kuvayi_milliye_ambushes
+			}
+			if = {
+				limit = { has_idea = ANT_efe_and_yoruk_raids }
+				remove_ideas = ANT_efe_and_yoruk_raids
+			}
+			add_ideas = SEV_local_notables_compromise
+		}
+	}
+
+	focus = {
+		id = SEV_colonial_cotton_and_chrome_syndicate
+		icon = GFX_focus_generic_mining_industry
+		x = 3
+		y = 3
+		cost = 8
+		prerequisite = { focus = SEV_crush_the_mountain_bands focus = SEV_conciliate_the_local_notables }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed SEV_colonial_cotton_and_chrome_syndicate"
+			capital_scope = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+				add_resource = {
+					type = chromium
+					amount = 8
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SEV_auxiliaries_and_colonial_brigades
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 7
+		y = 3
+		cost = 8
+		prerequisite = { focus = SEV_crush_the_mountain_bands focus = SEV_conciliate_the_local_notables }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed SEV_auxiliaries_and_colonial_brigades"
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_manpower = 12000
+		}
+	}
+
+	focus = {
+		id = SEV_fortify_the_northern_passes
+		icon = GFX_focus_generic_mountain_fortification
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = SEV_colonial_cotton_and_chrome_syndicate }
+		prerequisite = { focus = SEV_auxiliaries_and_colonial_brigades }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 16
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed SEV_fortify_the_northern_passes"
+			add_research_slot = 1
+			add_tech_bonus = {
+				name = SEV_fortify_the_northern_passes
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+}

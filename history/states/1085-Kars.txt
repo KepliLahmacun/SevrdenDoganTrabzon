@@ -1,0 +1,32 @@
+state = {
+	id = 1085
+	name = "STATE_1085"
+	manpower = 225000
+	state_category = rural
+
+	history = {
+		owner = ARM
+		add_core_of = ARM
+		add_core_of = TUR
+		add_claim_by = TRB
+		victory_points = {
+			10472 5
+		}
+		victory_points = {
+			10403 2
+		}
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			10472 = {
+				bunker = 1
+			}
+		}
+	}
+
+	provinces = {
+		789 10403 10472
+	}
+
+	local_supplies = 4.0
+}

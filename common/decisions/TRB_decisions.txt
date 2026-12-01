@@ -1,0 +1,811 @@
+TRB_bop_decision_category = {
+	TRB_bop_convene_notables_session = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			has_power_balance = { id = TRB_trabzon_power_balance }
+		}
+		available = {
+			has_stability > 0.25
+		}
+		cost = 35
+		days_re_enable = 60
+		ai_will_do = {
+			base = 5
+		}
+		complete_effect = {
+			add_stability = 0.03
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = -0.12
+			}
+		}
+	}
+
+	TRB_bop_subsidize_iskele_guilds = {
+		icon = GFX_decision_generic_civil_support
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			has_power_balance = { id = TRB_trabzon_power_balance }
+		}
+		available = {
+			controls_state = 354
+		}
+		cost = 35
+		days_re_enable = 60
+		ai_will_do = {
+			base = 5
+		}
+		complete_effect = {
+			add_war_support = 0.03
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 5
+			}
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = 0.12
+			}
+		}
+	}
+
+	TRB_bop_inspect_mountain_outposts = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			has_power_balance = { id = TRB_trabzon_power_balance }
+		}
+		available = {
+			controls_state = 1083
+		}
+		custom_cost_trigger = {
+			command_power > 24.9
+		}
+		custom_cost_text = decision_cost_CP_25
+		days_re_enable = 90
+		ai_will_do = {
+			base = 4
+		}
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+			army_experience = 15
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = 0.08
+			}
+		}
+	}
+
+	TRB_bop_codify_municipal_courts = {
+		icon = GFX_decision_generic_decision
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			has_power_balance = { id = TRB_trabzon_power_balance }
+		}
+		available = {
+			controls_state = 354
+		}
+		cost = 40
+		days_re_enable = 90
+		ai_will_do = {
+			base = 4
+		}
+		complete_effect = {
+			add_stability = 0.04
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = -0.10
+			}
+		}
+	}
+}
+
+TRB_black_sea_smuggling_category = {
+	TRB_smuggle_batum_rifles = {
+		icon = GFX_decision_FIN_weapon_caches
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			controls_state = 354
+		}
+		available = {
+			controls_state = 354
+			has_equipment = {
+				convoy > 4
+			}
+		}
+		cost = 30
+		days_remove = 35
+		days_re_enable = 60
+		ai_will_do = {
+			base = 12
+		}
+		complete_effect = {
+			add_ideas = TRB_spirit_active_smuggling_run
+		}
+		remove_effect = {
+			if = {
+				limit = { has_idea = TRB_spirit_active_smuggling_run }
+				remove_ideas = TRB_spirit_active_smuggling_run
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 800
+				producer = TRB
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 60
+				producer = TRB
+			}
+		}
+	}
+
+	TRB_smuggle_romanian_fuel_barrels = {
+		icon = GFX_decision_generic_operation
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			controls_state = 354
+		}
+		available = {
+			controls_state = 354
+			has_equipment = {
+				convoy > 4
+			}
+		}
+		cost = 25
+		days_remove = 30
+		days_re_enable = 60
+		ai_will_do = {
+			base = 6
+		}
+		remove_effect = {
+			add_fuel = 6000
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 5
+			}
+		}
+	}
+
+	TRB_recruit_exiled_anatolian_officers = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			NOT = { controls_state = 797 }
+		}
+		available = {
+			controls_state = 354
+		}
+		cost = 40
+		days_remove = 40
+		days_re_enable = 90
+		ai_will_do = {
+			base = 10
+		}
+		remove_effect = {
+			army_experience = 25
+			add_command_power = 25
+			add_manpower = 1500
+		}
+	}
+}
+
+TRB_mountain_passes_defense_category = {
+	TRB_hold_zigana_and_gumushane_mission = {
+		icon = GFX_decision_generic_mountain_fortification
+		allowed = {
+			original_tag = TRB
+		}
+		activation = {
+			original_tag = TRB
+			has_war = yes
+			controls_state = 354
+			controls_state = 1083
+			NOT = { has_country_flag = TRB_zigana_mission_completed }
+		}
+		available = {
+			OR = {
+				NOT = { controls_state = 354 }
+				NOT = { controls_state = 1083 }
+			}
+		}
+		cancel_trigger = {
+			has_war = no
+		}
+		is_good = yes
+		selectable_mission = no
+		days_mission_timeout = 120
+		complete_effect = {
+			set_country_flag = TRB_zigana_mission_completed
+			add_war_support = -0.08
+			add_stability = -0.05
+		}
+		timeout_effect = {
+			set_country_flag = TRB_zigana_mission_completed
+			add_political_power = 100
+			add_war_support = 0.10
+			army_experience = 35
+		}
+	}
+
+	TRB_dig_macka_ammunition_caverns = {
+		icon = GFX_decision_generic_mountain_fortification
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			controls_state = 354
+			controls_state = 1083
+		}
+		available = {
+			controls_state = 354
+			controls_state = 1083
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 45
+		ai_will_do = {
+			base = 10
+		}
+		remove_effect = {
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 1
+						province = 9932
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = anti_air_building
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 1
+						province = 9886
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	TRB_mobilize_pontic_village_guards = {
+		icon = GFX_decision_ETH_chitet
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			has_war = yes
+		}
+		available = {
+			has_war = yes
+			controls_state = 354
+		}
+		cost = 40
+		fire_only_once = yes
+		ai_will_do = {
+			base = 25
+		}
+		complete_effect = {
+			add_manpower = 4000
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"Maçka Müdafaa Milis Alayı\" division_template = \"Muhafaza-i Hukuk Milis Alayı\" start_experience_factor = 0.3"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+}
+
+TRB_anatolian_reunification_category = {
+	TRB_integrate_central_anatolia_decision = {
+		icon = GFX_decision_INS_core_state
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			OR = {
+				NOT = { 49 = { is_core_of = ROOT } }
+				NOT = { 355 = { is_core_of = ROOT } }
+				NOT = { 356 = { is_core_of = ROOT } }
+			}
+		}
+		available = {
+			TRB_controls_central_anatolia = yes
+		}
+		cost = 60
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = {
+			base = 50
+		}
+		remove_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 49
+						state = 355
+						state = 356
+						state = 798
+						state = 348
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	TRB_integrate_eastern_vilayets_decision = {
+		icon = GFX_decision_INS_core_state
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			OR = {
+				NOT = { 353 = { is_core_of = ROOT } }
+				NOT = { 800 = { is_core_of = ROOT } }
+				NOT = { 350 = { is_core_of = ROOT } }
+			}
+		}
+		available = {
+			TRB_controls_eastern_highlands = yes
+			controls_state = 350
+			controls_state = 352
+		}
+		cost = 70
+		days_remove = 50
+		fire_only_once = yes
+		ai_will_do = {
+			base = 40
+		}
+		remove_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 1084
+						state = 1085
+						state = 353
+						state = 800
+						state = 350
+						state = 352
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	TRB_integrate_southern_anatolia_decision = {
+		icon = GFX_decision_INS_core_state
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			OR = {
+				NOT = { 344 = { is_core_of = ROOT } }
+				NOT = { 342 = { is_core_of = ROOT } }
+				NOT = { 346 = { is_core_of = ROOT } }
+			}
+		}
+		available = {
+			controls_state = 344
+			controls_state = 345
+			controls_state = 349
+			controls_state = 342
+			controls_state = 343
+			controls_state = 346
+		}
+		cost = 70
+		days_remove = 50
+		fire_only_once = yes
+		ai_will_do = {
+			base = 40
+		}
+		remove_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 344
+						state = 345
+						state = 349
+						state = 342
+						state = 343
+						state = 346
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	TRB_integrate_straits_and_aegean_decision = {
+		icon = GFX_decision_INS_core_state
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			OR = {
+				NOT = { 797 = { is_core_of = ROOT } }
+				NOT = { 339 = { is_core_of = ROOT } }
+				NOT = { 341 = { is_core_of = ROOT } }
+			}
+		}
+		available = {
+			TRB_controls_straits_and_aegean = yes
+		}
+		cost = 75
+		days_remove = 50
+		fire_only_once = yes
+		ai_will_do = {
+			base = 50
+		}
+		remove_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 797
+						state = 340
+						state = 347
+						state = 339
+						state = 341
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	TRB_move_capital_to_ankara_decision = {
+		icon = GFX_decision_generic_decision
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			controls_state = 49
+			NOT = { has_country_flag = TRB_capital_question_settled }
+			OR = {
+				has_cosmetic_tag = TRB_MISAK
+				has_cosmetic_tag = TRB_ITTIHAT
+				has_cosmetic_tag = TRB_SOVIET
+			}
+		}
+		available = {
+			controls_state = 49
+			49 = { is_core_of = ROOT }
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			base = 10
+		}
+		complete_effect = {
+			set_country_flag = TRB_capital_question_settled
+			set_capital = { state = 49 }
+			add_stability = 0.05
+		}
+	}
+
+	TRB_move_capital_to_istanbul_decision = {
+		icon = GFX_decision_generic_decision
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			controls_state = 797
+			NOT = { has_country_flag = TRB_capital_question_settled }
+			OR = {
+				has_cosmetic_tag = TRB_MISAK
+				has_cosmetic_tag = TRB_ITTIHAT
+				has_cosmetic_tag = TRB_SOVIET
+				has_cosmetic_tag = TRB_PONTUS
+			}
+		}
+		available = {
+			controls_state = 797
+			797 = { is_core_of = ROOT }
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			base = 8
+		}
+		complete_effect = {
+			set_country_flag = TRB_capital_question_settled
+			set_capital = { state = 797 }
+			add_political_power = 75
+		}
+	}
+
+	TRB_keep_trabzon_eternal_capital_decision = {
+		icon = GFX_decision_generic_decision
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			controls_state = 354
+			NOT = { has_country_flag = TRB_capital_question_settled }
+			OR = {
+				has_cosmetic_tag = TRB_MISAK
+				has_cosmetic_tag = TRB_ITTIHAT
+				has_cosmetic_tag = TRB_SOVIET
+				has_cosmetic_tag = TRB_PONTUS
+			}
+		}
+		available = {
+			controls_state = 354
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			base = 12
+		}
+		complete_effect = {
+			set_country_flag = TRB_capital_question_settled
+			set_capital = { state = 354 }
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_victory_points = {
+						province = 9932
+						value = 10
+					}
+				}
+			}
+		}
+	}
+}
+
+TRB_sevres_diplomacy_and_uprisings_category = {
+	TRB_ignite_erzurum_militia = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			ARM = {
+				exists = yes
+				controls_state = 1084
+			}
+			NOT = { has_country_flag = TRB_erzurum_uprising_launched }
+			NOT = { has_government = democratic }
+		}
+		available = {
+			has_war_with = ARM
+			custom_trigger_tooltip = {
+				tooltip = TRB_requires_25_anatolian_network_tt
+				check_variable = { TRB_anatolian_network_var > 24.9 }
+			}
+			has_equipment = { infantry_equipment > 399 }
+		}
+		cost = 35
+		fire_only_once = yes
+		ai_will_do = {
+			base = 35
+		}
+		complete_effect = {
+			set_country_flag = TRB_erzurum_uprising_launched
+			add_to_variable = { TRB_anatolian_network_var = -25 }
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -400
+			}
+			1084 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1.0
+				}
+			}
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"Erzurum Kuvâ-yi Milliye Müfrezesi\" division_template = \"Zigana Dağcı Tugayı\" start_experience_factor = 0.35"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	TRB_ignite_cilicia_kuvayi_milliye = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			CIL = {
+				exists = yes
+				controls_state = 344
+			}
+			NOT = { has_country_flag = TRB_cilicia_uprising_launched }
+		}
+		available = {
+			OR = {
+				has_war_with = CIL
+				has_war_with = FRA
+			}
+			custom_trigger_tooltip = {
+				tooltip = TRB_requires_30_anatolian_network_tt
+				check_variable = { TRB_anatolian_network_var > 29.9 }
+			}
+			has_equipment = { infantry_equipment > 499 }
+		}
+		cost = 40
+		fire_only_once = yes
+		ai_will_do = {
+			base = 35
+		}
+		complete_effect = {
+			set_country_flag = TRB_cilicia_uprising_launched
+			add_to_variable = { TRB_anatolian_network_var = -30 }
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			344 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1.5
+				}
+			}
+			CIL = {
+				add_timed_idea = {
+					idea = CIL_kuvayi_milliye_ambushes
+					days = 120
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Toros Kuvâ-yi Milliye Alayı\" division_template = \"Muhafaza-i Hukuk Milis Alayı\" start_experience_factor = 0.35"
+					owner = ROOT
+				}
+			}
+			country_event = { id = trb_events.63 hours = 6 }
+		}
+	}
+
+	TRB_ignite_adalia_efe_revolt = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			ANT = {
+				exists = yes
+				controls_state = 342
+			}
+			NOT = { has_country_flag = TRB_adalia_uprising_launched }
+		}
+		available = {
+			OR = {
+				has_war_with = ANT
+				has_war_with = ITA
+			}
+			custom_trigger_tooltip = {
+				tooltip = TRB_requires_30_anatolian_network_tt
+				check_variable = { TRB_anatolian_network_var > 29.9 }
+			}
+			has_equipment = { infantry_equipment > 499 }
+		}
+		cost = 40
+		fire_only_once = yes
+		ai_will_do = {
+			base = 35
+		}
+		complete_effect = {
+			set_country_flag = TRB_adalia_uprising_launched
+			add_to_variable = { TRB_anatolian_network_var = -30 }
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			342 = {
+				damage_building = {
+					type = infrastructure
+					damage = 1.5
+				}
+			}
+			ANT = {
+				add_timed_idea = {
+					idea = ANT_efe_and_yoruk_raids
+					days = 120
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Tekelioğlu ve Yörük Efe Alayı\" division_template = \"Muhafaza-i Hukuk Milis Alayı\" start_experience_factor = 0.35"
+					owner = ROOT
+				}
+			}
+			country_event = { id = trb_events.64 hours = 6 }
+		}
+	}
+
+	TRB_propose_mudanya_lausanne_armistice = {
+		icon = GFX_decision_eng_trade_unions_support
+		allowed = {
+			original_tag = TRB
+		}
+		visible = {
+			NOT = { has_global_flag = TRB_mudanya_lozan_signed }
+			NOT = { has_country_flag = TRB_mudanya_talks_started }
+		}
+		available = {
+			TRB_is_ready_for_mudanya_armistice = yes
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			base = 200
+		}
+		complete_effect = {
+			set_country_flag = TRB_mudanya_talks_started
+			activate_mission = TRB_hold_anatolia_for_mudanya_mission
+			country_event = { id = trb_events.65 hours = 6 }
+		}
+	}
+
+	TRB_hold_anatolia_for_mudanya_mission = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		allowed = {
+			always = no
+		}
+		available = {
+			OR = {
+				NOT = { controls_state = 354 }
+				NOT = { controls_state = 49 }
+				AND = {
+					NOT = { controls_state = 339 }
+					NOT = { controls_state = 797 }
+				}
+			}
+		}
+		cancel_trigger = {
+			has_global_flag = TRB_mudanya_lozan_signed
+		}
+		is_good = yes
+		selectable_mission = no
+		days_mission_timeout = 60
+		complete_effect = {
+			clr_country_flag = TRB_mudanya_talks_started
+			add_war_support = -0.05
+		}
+		timeout_effect = {
+			country_event = { id = trb_events.66 hours = 6 }
+		}
+	}
+}

@@ -1,0 +1,4 @@
+TRB = "countries/Trabzon.txt"
+IBS = "countries/StraitsCommission.txt"
+CIL = "countries/Cilicia.txt"
+ANT = "countries/Adalia.txt"

@@ -1,0 +1,55 @@
+capital = 350
+
+oob = "KUR_sevres_1936"
+
+set_research_slots = 2
+set_stability = 0.48
+set_war_support = 0.45
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_mountaineers = 1
+	tech_trucks = 1
+	gw_artillery = 1
+	basic_train = 1
+}
+
+if = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		early_fighter = 1
+	}
+}
+
+recruit_character = KUR_mahmud_barzanji
+recruit_character = KUR_seyid_riza
+recruit_character = KUR_ishan_nuri
+recruit_character = KUR_qazi_muhamad
+recruit_character = KUR_ferzende_bege_haseni
+recruit_character = KUR_haji_baba
+recruit_character = KUR_ahmed_barzani
+recruit_character = KUR_nuri_dersimi
+recruit_character = KUR_ihsan_nuri
+recruit_character = KUR_kamuran_ali_bedirxan
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.2.8"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 45
+	democratic = 25
+	fascism = 20
+	communism = 10
+}
+
+add_ideas = {
+	limited_conscription
+	KUR_tribal_confederacy_autonomy
+}

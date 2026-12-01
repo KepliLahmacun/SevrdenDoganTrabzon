@@ -1,0 +1,123 @@
+guiTypes = {
+	containerWindowType = {
+		name = "trb_sevres_command_gui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 508 height = 222 }
+
+		iconType = {
+			name = "trb_gui_bg"
+			spriteType = "GFX_TRB_smuggling_panel_bg"
+			position = { x = 4 y = 2 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "trb_gui_header_title"
+			position = { x = 18 y = 16 }
+			font = "hoi_18mbs"
+			text = "TRB_GUI_HEADER_TITLE"
+			format = center
+			maxWidth = 472
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "TRB_GUI_HEADER_TT"
+		}
+
+		instantTextBoxType = {
+			name = "trb_gui_escalation_label"
+			position = { x = 24 y = 49 }
+			font = "hoi_16mbs"
+			text = "TRB_GUI_ESCALATION_TEXT"
+			format = center
+			maxWidth = 460
+			maxHeight = 20
+			fixedsize = yes
+			pdx_tooltip = "TRB_GUI_ESCALATION_TT"
+		}
+
+		iconType = {
+			name = "trb_escalation_progressbar"
+			spriteType = "GFX_TRB_escalation_bar"
+			position = { x = 94 y = 72 }
+			pdx_tooltip = "TRB_GUI_ESCALATION_TT"
+		}
+
+		instantTextBoxType = {
+			name = "trb_gui_taka_title"
+			position = { x = 22 y = 108 }
+			font = "hoi_16mbs"
+			text = "TRB_GUI_TAKA_TITLE"
+			format = center
+			maxWidth = 222
+			maxHeight = 20
+			fixedsize = yes
+			pdx_tooltip = "TRB_GUI_TAKA_TT"
+		}
+
+		instantTextBoxType = {
+			name = "trb_gui_taka_value"
+			position = { x = 22 y = 128 }
+			font = "hoi_18mbs"
+			text = "TRB_GUI_TAKA_VALUE"
+			format = center
+			maxWidth = 222
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "TRB_GUI_TAKA_TT"
+		}
+
+		instantTextBoxType = {
+			name = "trb_gui_network_title"
+			position = { x = 263 y = 108 }
+			font = "hoi_16mbs"
+			text = "TRB_GUI_NETWORK_TITLE"
+			format = center
+			maxWidth = 222
+			maxHeight = 20
+			fixedsize = yes
+			pdx_tooltip = "TRB_GUI_NETWORK_TT"
+		}
+
+		instantTextBoxType = {
+			name = "trb_gui_network_value"
+			position = { x = 263 y = 128 }
+			font = "hoi_18mbs"
+			text = "TRB_GUI_NETWORK_VALUE"
+			format = center
+			maxWidth = 222
+			maxHeight = 22
+			fixedsize = yes
+			pdx_tooltip = "TRB_GUI_NETWORK_TT"
+		}
+
+		buttonType = {
+			name = "trb_btn_expand_takas"
+			position = { x = 26 y = 168 }
+			quadTextureSprite = "GFX_sort_button_140x29"
+			buttonFont = "hoi_16mbs"
+			buttonText = "TRB_GUI_BTN_TAKAS"
+			clicksound = click_default
+			pdx_tooltip = "TRB_GUI_BTN_TAKAS_TT"
+		}
+
+		buttonType = {
+			name = "trb_btn_arm_kuvayi_cells"
+			position = { x = 184 y = 168 }
+			quadTextureSprite = "GFX_sort_button_140x29"
+			buttonFont = "hoi_16mbs"
+			buttonText = "TRB_GUI_BTN_CELLS"
+			clicksound = click_default
+			pdx_tooltip = "TRB_GUI_BTN_CELLS_TT"
+		}
+
+		buttonType = {
+			name = "trb_btn_bribe_straits_inspectors"
+			position = { x = 342 y = 168 }
+			quadTextureSprite = "GFX_sort_button_140x29"
+			buttonFont = "hoi_16mbs"
+			buttonText = "TRB_GUI_BTN_BRIBE"
+			clicksound = click_default
+			pdx_tooltip = "TRB_GUI_BTN_BRIBE_TT"
+		}
+	}
+}

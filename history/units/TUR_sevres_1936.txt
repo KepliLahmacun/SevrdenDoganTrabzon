@@ -1,0 +1,66 @@
+division_template = {
+	name = "Anadolu Jandarma Tümeni"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Süvari Muhafız Tugayı"
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1. Ankara Jandarma Tümeni"
+		location = 11747
+		division_template = "Anadolu Jandarma Tümeni"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.70
+	}
+	division = {
+		name = "2. İç Anadolu Jandarma Tümeni"
+		location = 11747
+		division_template = "Anadolu Jandarma Tümeni"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.65
+	}
+	division = {
+		name = "3. Eskişehir Hudut Tümeni"
+		location = 804
+		division_template = "Anadolu Jandarma Tümeni"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.70
+	}
+	division = {
+		name = "4. Samsun Sahil Jandarma Tümeni"
+		location = 11881
+		division_template = "Anadolu Jandarma Tümeni"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.70
+	}
+	division = {
+		name = "5. Kayseri Jandarma Tümeni"
+		location = 3870
+		division_template = "Anadolu Jandarma Tümeni"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.65
+	}
+	division = {
+		name = "1. Anadolu Süvari Tugayı"
+		location = 11881
+		division_template = "Süvari Muhafız Tugayı"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.75
+	}
+}

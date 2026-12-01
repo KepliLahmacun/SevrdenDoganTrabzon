@@ -1,0 +1,51 @@
+division_template = {
+	name = "Kürdistan Piyade Tugayı"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Aşiret Süvari Alayı"
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "1. Diyarbakır Muhafız Tugayı"
+		location = 4512
+		division_template = "Kürdistan Piyade Tugayı"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.75
+	}
+	division = {
+		name = "2. Dicle Piyade Tugayı"
+		location = 4512
+		division_template = "Kürdistan Piyade Tugayı"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.70
+	}
+	division = {
+		name = "1. Urfa Süvari Alayı"
+		location = 9823
+		division_template = "Aşiret Süvari Alayı"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.75
+	}
+	division = {
+		name = "2. Mardin Süvari Alayı"
+		location = 12387
+		division_template = "Aşiret Süvari Alayı"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.75
+	}
+}

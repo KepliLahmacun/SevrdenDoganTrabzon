@@ -1,0 +1,75 @@
+TRB = {
+	male = {
+		names = {
+			Ahmet Ali Osman Kemal Hasan Hüseyin İzzet Faik Şükrü Yahya Recep Mustafa Cevdet Temel Dursun Fadıl Salih Yakup Rıza Ömer Kazım Halil
+		}
+	}
+	female = {
+		names = {
+			Ayşe Fatma Emine Hatice Zeynep Fadime Havva Asiye
+		}
+	}
+	surnames = {
+		Barutçuzade Eyüboğlu Nemlizade Kâhya Reis Karahasanoğlu Tuzcuzade Subaşıoğlu Alemdaroğlu Çebi Sarıalioğlu Kalkavan Sadıkoğlu
+	}
+	callsigns = {
+		"Boztepe Atmaca" "Zigana Kartalı" "Karadeniz Poyrazı" "Fırtına" "Hırçın Dalga"
+	}
+}
+
+IBS = {
+	male = {
+		names = {
+			Charles Arthur Edward Henri Jean Alberto Marco Kemal Selim Nikolaos
+		}
+	}
+	female = {
+		names = {
+			Claire Elizabeth Elena Leyla
+		}
+	}
+	surnames = {
+		Harington Milne Franchet Mombelli Pasha Venizelos
+	}
+	callsigns = {
+		"Bosphorus Watch" "Golden Horn"
+	}
+}
+
+CIL = {
+	male = {
+		names = {
+			Edouard Henri Pierre Paul Georges Kemal Yusuf Agop
+		}
+	}
+	female = {
+		names = {
+			Marie Jeanne Zeynep
+		}
+	}
+	surnames = {
+		Bremond Gouraud Dufieux Normand Ramazanoğlu
+	}
+	callsigns = {
+		"Taurus" "Cilicie"
+	}
+}
+
+ANT = {
+	male = {
+		names = {
+			Giuseppe Mario Carlo Giovanni Luigi Roberto Alessandro
+		}
+	}
+	female = {
+		names = {
+			Maria Giulia Elena
+		}
+	}
+	surnames = {
+		Bambara Elia Rossi Conti Bianchi Romano
+	}
+	callsigns = {
+		"Adalia" "Levante"
+	}
+}

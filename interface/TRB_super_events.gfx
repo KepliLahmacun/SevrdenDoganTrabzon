@@ -1,0 +1,31 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_TRB_se_frame_bg"
+		texturefile = "gfx/super_events/trb_se_frame_bg.tga"
+	}
+
+	spriteType = {
+		name = "GFX_TRB_se_1_misak"
+		texturefile = "gfx/super_events/trb_se_1_misak.tga"
+	}
+
+	spriteType = {
+		name = "GFX_TRB_se_2_ittihat"
+		texturefile = "gfx/super_events/trb_se_2_ittihat.tga"
+	}
+
+	spriteType = {
+		name = "GFX_TRB_se_3_soviet"
+		texturefile = "gfx/super_events/trb_se_3_soviet.tga"
+	}
+
+	spriteType = {
+		name = "GFX_TRB_se_4_pontus"
+		texturefile = "gfx/super_events/trb_se_4_pontus.tga"
+	}
+
+	spriteType = {
+		name = "GFX_TRB_se_5_lozan"
+		texturefile = "gfx/super_events/trb_se_5_lozan.tga"
+	}
+}

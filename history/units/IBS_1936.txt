@@ -1,0 +1,45 @@
+division_template = {
+	name = "Boğazlar Müttefik Garnizonu"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		name = "1. Dersaadet Müttefik Muhafız Tümeni"
+		location = 9833
+		division_template = "Boğazlar Müttefik Garnizonu"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "2. Boğaziçi Deniz Piyade Garnizonu"
+		location = 9833
+		division_template = "Boğazlar Müttefik Garnizonu"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.85
+	}
+	division = {
+		name = "Çanakkale Müstahkem Mevki Garnizonu"
+		location = 6864
+		division_template = "Boğazlar Müttefik Garnizonu"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.85
+	}
+	division = {
+		name = "Marmara Asayiş Tugayı"
+		location = 947
+		division_template = "Boğazlar Müttefik Garnizonu"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.80
+	}
+}

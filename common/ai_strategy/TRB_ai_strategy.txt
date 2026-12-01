@@ -1,0 +1,244 @@
+ANT_stay_out_of_ethiopian_war = {
+	allowed = {
+		original_tag = ANT
+	}
+	enable = {
+		is_subject_of = ITA
+		ITA = { has_war_with = ETH }
+	}
+	abort = {
+		OR = {
+			NOT = { is_subject_of = ITA }
+			ETH = { exists = no }
+			NOT = { ITA = { has_war_with = ETH } }
+		}
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = ITA
+		value = 200
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = ITA
+		target = call_allies
+		value = -9999
+	}
+	ai_strategy = {
+		type = garrison
+		value = 100
+	}
+}
+
+ITA_do_not_call_adalia_into_ethiopia = {
+	allowed = {
+		original_tag = ITA
+	}
+	enable = {
+		has_war_with = ETH
+		ANT = { is_subject_of = ITA }
+		NOT = { any_enemy_country = { NOT = { original_tag = ETH } } }
+	}
+	abort = {
+		OR = {
+			NOT = { has_war_with = ETH }
+			any_enemy_country = { NOT = { original_tag = ETH } }
+		}
+	}
+
+	ai_strategy = {
+		type = diplo_action_desire
+		id = ANT
+		target = call_allies
+		value = -9999
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = ANT
+		target = call_allies
+		value = -9999
+	}
+}
+
+CIL_hold_anatolian_mandate_garrison = {
+	allowed = {
+		original_tag = CIL
+	}
+	enable = {
+		is_subject_of = FRA
+		NOT = { any_neighbor_country = { has_war_with = CIL } }
+	}
+	abort = {
+		OR = {
+			NOT = { is_subject_of = FRA }
+			any_neighbor_country = { has_war_with = CIL }
+		}
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = FRA
+		value = 150
+	}
+	ai_strategy = {
+		type = garrison
+		value = 80
+	}
+}
+
+IBS_guard_the_straits = {
+	allowed = {
+		original_tag = IBS
+	}
+	enable = {
+		exists = yes
+	}
+	abort = {
+		exists = no
+	}
+
+	ai_strategy = {
+		type = garrison
+		value = 150
+	}
+	ai_strategy = {
+		type = garrison_reinforcement_priority
+		value = 100
+	}
+}
+
+TRB_guard_zigana_against_armenia = {
+	allowed = {
+		original_tag = TRB
+	}
+	enable = {
+		ARM = { exists = yes }
+		NOT = { is_in_faction_with = ARM }
+		NOT = { has_government = democratic }
+	}
+	abort = {
+		OR = {
+			ARM = { exists = no }
+			is_in_faction_with = ARM
+			has_government = democratic
+		}
+	}
+
+	ai_strategy = {
+		type = antagonize
+		id = ARM
+		value = 100
+	}
+	ai_strategy = {
+		type = garrison_reinforcement_priority
+		value = 75
+	}
+}
+
+TRB_milli_direnis_befriend_ankara = {
+	allowed = {
+		original_tag = TRB
+	}
+	enable = {
+		has_completed_focus = TRB_banner_of_milli_direnis
+		TUR = {
+			exists = yes
+			has_government = neutrality
+		}
+	}
+	abort = {
+		OR = {
+			TUR = { exists = no }
+			has_war_with = TUR
+			NOT = { has_government = neutrality }
+		}
+	}
+
+	ai_strategy = {
+		type = befriend
+		id = TUR
+		value = 150
+	}
+	ai_strategy = {
+		type = alliance
+		id = TUR
+		value = 100
+	}
+}
+
+ARM_watch_trabzon_border = {
+	allowed = {
+		original_tag = ARM
+	}
+	enable = {
+		TRB = { exists = yes }
+		NOT = { is_in_faction_with = TRB }
+	}
+	abort = {
+		OR = {
+			TRB = { exists = no }
+			is_in_faction_with = TRB
+		}
+	}
+
+	ai_strategy = {
+		type = antagonize
+		id = TRB
+		value = 80
+	}
+}
+
+KUR_hold_mountain_passes = {
+	allowed = {
+		original_tag = KUR
+	}
+	enable = {
+		exists = yes
+	}
+	abort = {
+		exists = no
+	}
+
+	ai_strategy = {
+		type = garrison
+		value = 80
+	}
+}
+
+SOV_support_black_sea_anti_entente = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		TRB = {
+			exists = yes
+			NOT = { has_government = fascism }
+			OR = {
+				has_government = communism
+				has_war_with = ENG
+				has_war_with = FRA
+				has_war_with = GRE
+			}
+		}
+		NOT = { has_war_with = TRB }
+	}
+	abort = {
+		OR = {
+			TRB = { exists = no }
+			has_war_with = TRB
+			TRB = { has_government = fascism }
+		}
+	}
+
+	ai_strategy = {
+		type = befriend
+		id = TRB
+		value = 100
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = TRB
+		value = 100
+	}
+}

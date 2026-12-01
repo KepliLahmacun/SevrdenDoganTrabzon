@@ -1,0 +1,128 @@
+TRB_is_historical_ai = {
+	is_historical_focus_on = yes
+}
+
+TRB_is_friend_for_bosphorus = {
+	hidden_trigger = {
+		OR = {
+			AND = {
+				IBS = {
+					exists = yes
+					controls_state = 797
+					NOT = { has_country_flag = IBS_straits_closed }
+				}
+				NOT = { has_war_with = IBS }
+			}
+			797 = {
+				controller = {
+					OR = {
+						is_in_faction_with = ROOT
+						ROOT = { has_military_access_to = PREV }
+					}
+				}
+			}
+			ROOT = {
+				controls_state = 797
+			}
+		}
+	}
+}
+
+TRB_is_friend_for_dardanelles = {
+	hidden_trigger = {
+		OR = {
+			AND = {
+				IBS = {
+					exists = yes
+					controls_province = 6864
+					NOT = { has_country_flag = IBS_straits_closed }
+				}
+				NOT = { has_war_with = IBS }
+			}
+			340 = {
+				controller = {
+					OR = {
+						is_in_faction_with = ROOT
+						ROOT = { has_military_access_to = PREV }
+					}
+				}
+			}
+			ROOT = {
+				controls_province = 6864
+			}
+		}
+	}
+}
+
+TRB_controls_pontic_heartland = {
+	controls_state = 354
+	controls_state = 1082
+	controls_state = 1083
+}
+
+TRB_controls_central_anatolia = {
+	controls_state = 355
+	controls_state = 49
+	controls_state = 798
+	controls_state = 356
+	controls_state = 348
+}
+
+TRB_controls_eastern_highlands = {
+	controls_state = 1084
+	controls_state = 1085
+	controls_state = 353
+	controls_state = 800
+}
+
+TRB_controls_straits_and_aegean = {
+	controls_state = 797
+	controls_state = 340
+	controls_state = 347
+	controls_state = 339
+	controls_state = 341
+}
+
+TRB_can_expand_taka_flotilla = {
+	controls_state = 354
+	has_political_power > 24.9
+	command_power > 14.9
+	check_variable = { TRB_taka_fleet_strength_var < 10 }
+	NOT = { has_country_flag = TRB_taka_expansion_cooldown_flag }
+}
+
+TRB_can_arm_kuvayi_cells = {
+	command_power > 19.9
+	has_equipment = { infantry_equipment > 249 }
+	check_variable = { TRB_anatolian_network_var < 100 }
+	NOT = { has_country_flag = TRB_kuvayi_cells_cooldown_flag }
+}
+
+TRB_can_bribe_straits_inspectors = {
+	has_political_power > 34.9
+	check_variable = { TRB_sevres_escalation_var > 9.9 }
+	NOT = { has_country_flag = TRB_straits_bribe_cooldown_flag }
+}
+
+TRB_is_ready_for_mudanya_armistice = {
+	controls_state = 354
+	controls_state = 49
+	OR = {
+		controls_state = 339
+		controls_state = 797
+	}
+	OR = {
+		controls_state = 1084
+		controls_state = 344
+		controls_state = 342
+	}
+	OR = {
+		has_war_with = GRE
+		has_war_with = ENG
+		has_war_with = FRA
+		has_war_with = ITA
+		has_war_with = CIL
+		has_war_with = ANT
+		has_war_with = IBS
+	}
+}

@@ -1,0 +1,1867 @@
+focus_tree = {
+	id = TRB_trabzon_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = TRB
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1150 }
+
+	focus = {
+		id = TRB_the_1936_trabzon_congress
+		icon = GFX_focus_generic_conference
+		x = 13
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 25
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_the_1936_trabzon_congress"
+			add_political_power = 75
+			country_event = { id = trb_events.2 days = 1 }
+		}
+	}
+
+	focus = {
+		id = TRB_audit_the_mountain_arsenals
+		icon = GFX_goal_generic_small_arms
+		x = 11
+		y = 1
+		cost = 5
+		prerequisite = { focus = TRB_the_1936_trabzon_congress }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_audit_the_mountain_arsenals"
+			army_experience = 15
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1200
+				producer = TRB
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 150
+				producer = TRB
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_fate_of_the_coastal_councils
+		icon = GFX_focus_generic_improve_the_administration_2
+		x = 15
+		y = 1
+		cost = 5
+		prerequisite = { focus = TRB_the_1936_trabzon_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_fate_of_the_coastal_councils"
+			add_stability = 0.05
+			country_event = { id = trb_events.3 days = 1 }
+		}
+	}
+
+	focus = {
+		id = TRB_banner_of_milli_direnis
+		icon = GFX_focus_TUR_misak_i_milli
+		x = 3
+		y = 2
+		cost = 5
+		prerequisite = { focus = TRB_audit_the_mountain_arsenals }
+		prerequisite = { focus = TRB_fate_of_the_coastal_councils }
+		mutually_exclusive = { focus = TRB_fortress_of_the_ittihatcilar focus = TRB_the_red_dawn_of_trabzon focus = TRB_the_chrysanthos_compromise }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+		ai_will_do = {
+			factor = 20
+			modifier = {
+			factor = 5
+			is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_banner_of_milli_direnis"
+			set_country_flag = TRB_path_milli_direnis_chosen
+			swap_ideas = {
+				remove_idea = TRB_spirit_fractured_trabzon_council
+				add_idea = TRB_spirit_muhafaza_i_hukuk_compact
+			}
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = -0.15
+			}
+			country_event = { id = trb_events.4 days = 1 }
+		}
+	}
+
+	focus = {
+		id = TRB_second_group_assembly_in_trabzon
+		icon = GFX_focus_generic_court
+		x = 1
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_banner_of_milli_direnis }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_second_group_assembly_in_trabzon"
+			add_political_power = 100
+			add_ideas = TRB_spirit_second_group_assembly
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = -0.10
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_rearm_the_fifteenth_corps
+		icon = GFX_focus_generic_mountain_troops
+		x = 5
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_banner_of_milli_direnis }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_rearm_the_fifteenth_corps"
+			add_ideas = TRB_spirit_kuvayi_milliye_mobilization
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"3. Kuvâ-yi Milliye Tümeni\" division_template = \"Karadeniz Piyade Tümeni\" start_experience_factor = 0.4"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"4. Şark Müdafaa Tümeni\" division_template = \"Karadeniz Piyade Tümeni\" start_experience_factor = 0.4"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_secret_envoys_to_samsun_and_ankara
+		icon = GFX_focus_generic_befriend_turkey
+		x = 3
+		y = 4
+		cost = 8
+		prerequisite = { focus = TRB_second_group_assembly_in_trabzon }
+		prerequisite = { focus = TRB_rearm_the_fifteenth_corps }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 15
+			modifier = {
+			factor = 0
+			date < 1937.1.1
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_secret_envoys_to_samsun_and_ankara"
+			TRB_add_misak_i_milli_claims_effect = yes
+			if = {
+				limit = { TUR = { exists = yes } }
+				TUR = { country_event = { id = trb_events.10 days = 1 } }
+			}
+			else = {
+				TRB_integrate_ankara_officers_effect = yes
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_march_on_erzurum_and_kars
+		icon = GFX_goal_generic_territory_or_war
+		x = 1
+		y = 5
+		cost = 10
+		prerequisite = { focus = TRB_secret_envoys_to_samsun_and_ankara }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 12
+			modifier = {
+			factor = 0
+			date < 1937.8.1
+			}
+			modifier = {
+			factor = 0
+			has_war = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_march_on_erzurum_and_kars"
+			1084 = {
+				if = {
+					limit = { NOT = { is_core_of = ROOT } }
+					add_core_of = ROOT
+				}
+			}
+			1085 = {
+				if = {
+					limit = { NOT = { is_core_of = ROOT } }
+					add_core_of = ROOT
+				}
+			}
+			if = {
+				limit = {
+					ARM = {
+						exists = yes
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+				create_wargoal = {
+					type = take_state_focus
+					target = ARM
+					generator = { 1084 1085 353 800 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_shatter_the_southern_mandates
+		icon = GFX_goal_generic_attack_allies
+		x = 5
+		y = 5
+		cost = 10
+		prerequisite = { focus = TRB_secret_envoys_to_samsun_and_ankara }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 10
+			modifier = {
+			factor = 0
+			date < 1938.3.1
+			}
+			modifier = {
+			factor = 0
+			has_war = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_shatter_the_southern_mandates"
+			if = {
+				limit = { KUR = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = KUR
+					generator = { 350 352 }
+				}
+			}
+			if = {
+				limit = { CIL = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = CIL
+					generator = { 344 345 349 }
+				}
+			}
+			if = {
+				limit = { ANT = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = ANT
+					generator = { 342 343 346 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_reclaim_smyrna_and_the_straits
+		icon = GFX_focus_TUR_the_montreux_convention
+		x = 3
+		y = 6
+		cost = 10
+		prerequisite = { focus = TRB_march_on_erzurum_and_kars }
+		prerequisite = { focus = TRB_shatter_the_southern_mandates }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 10
+			modifier = {
+			factor = 0
+			date < 1938.9.1
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_reclaim_smyrna_and_the_straits"
+			if = {
+				limit = { IBS = { exists = yes } }
+				IBS = { country_event = { id = trb_events.50 days = 1 } }
+			}
+			if = {
+				limit = { GRE = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = GRE
+					generator = { 339 341 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_tear_up_sevres_in_ankara
+		icon = GFX_focus_TUR_ratify_the_six_arrows
+		x = 3
+		y = 7
+		cost = 10
+		prerequisite = { focus = TRB_reclaim_smyrna_and_the_straits }
+		available = {
+			controls_state = 354
+			controls_state = 49
+			controls_state = 797
+			controls_state = 339
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_tear_up_sevres_in_ankara"
+			set_cosmetic_tag = TRB_MISAK
+			add_ideas = TRB_spirit_misak_i_milli_triumphant
+			add_political_power = 150
+			hidden_effect = {
+				TRB_fire_super_event_1_effect = yes
+				news_event = { id = trb_news.1 hours = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_fortress_of_the_ittihatcilar
+		icon = GFX_focus_TUR_pivot_to_the_past
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = TRB_audit_the_mountain_arsenals }
+		prerequisite = { focus = TRB_fate_of_the_coastal_councils }
+		mutually_exclusive = { focus = TRB_banner_of_milli_direnis focus = TRB_the_red_dawn_of_trabzon focus = TRB_the_chrysanthos_compromise }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 8
+			modifier = {
+			factor = 0
+			is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_fortress_of_the_ittihatcilar"
+			set_country_flag = TRB_path_ittihat_chosen
+			add_popularity = { ideology = fascism popularity = 0.25 }
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			swap_ideas = {
+				remove_idea = TRB_spirit_fractured_trabzon_council
+				add_idea = TRB_spirit_kayikcilar_martial_rule
+			}
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = 0.25
+			}
+			country_event = { id = trb_events.20 days = 1 }
+		}
+	}
+
+	focus = {
+		id = TRB_revive_teskilati_mahsusa
+		icon = GFX_focus_generic_secret_service_agency
+		x = 8
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_fortress_of_the_ittihatcilar }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_revive_teskilati_mahsusa"
+			add_command_power = 40
+			add_ideas = TRB_spirit_teskilati_mahsusa_cells
+		}
+	}
+
+	focus = {
+		id = TRB_arm_the_fedai_battalions
+		icon = GFX_focus_generic_fascist_troops
+		x = 12
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_fortress_of_the_ittihatcilar }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_arm_the_fedai_battalions"
+			add_ideas = TRB_spirit_fedai_revenge_oath
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1500
+				producer = TRB
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"1. İttihat Fedai Tümeni\" division_template = \"Karadeniz Piyade Tümeni\" start_experience_factor = 0.5"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Giresun Gönüllü Alayı\" division_template = \"Zigana Dağcı Tugayı\" start_experience_factor = 0.5"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_purge_the_submissive_pashas
+		icon = GFX_focus_generic_attack_turkey
+		x = 10
+		y = 4
+		cost = 8
+		prerequisite = { focus = TRB_revive_teskilati_mahsusa }
+		prerequisite = { focus = TRB_arm_the_fedai_battalions }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 15
+			modifier = {
+			factor = 0
+			date < 1937.1.1
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_purge_the_submissive_pashas"
+			TRB_add_misak_i_milli_claims_effect = yes
+			if = {
+				limit = { TUR = { exists = yes } }
+				TUR = { country_event = { id = trb_events.21 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_avenge_sarighamysh_and_erzurum
+		icon = GFX_goal_generic_major_war
+		x = 8
+		y = 5
+		cost = 10
+		prerequisite = { focus = TRB_purge_the_submissive_pashas }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 12
+			modifier = {
+			factor = 0
+			date < 1937.7.1
+			}
+			modifier = {
+			factor = 0
+			has_war = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_avenge_sarighamysh_and_erzurum"
+			1084 = {
+				if = {
+					limit = { NOT = { is_core_of = ROOT } }
+					add_core_of = ROOT
+				}
+			}
+			1085 = {
+				if = {
+					limit = { NOT = { is_core_of = ROOT } }
+					add_core_of = ROOT
+				}
+			}
+			if = {
+				limit = { ARM = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = annex_everything
+					target = ARM
+				}
+			}
+			if = {
+				limit = { KUR = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = annex_everything
+					target = KUR
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_burn_the_tripartite_concessions
+		icon = GFX_goal_generic_occupy_start_war
+		x = 12
+		y = 5
+		cost = 10
+		prerequisite = { focus = TRB_purge_the_submissive_pashas }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 10
+			modifier = {
+			factor = 0
+			date < 1938.2.1
+			}
+			modifier = {
+			factor = 0
+			has_war = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_burn_the_tripartite_concessions"
+			if = {
+				limit = { CIL = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = annex_everything
+					target = CIL
+				}
+			}
+			if = {
+				limit = { ANT = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = annex_everything
+					target = ANT
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_storm_dersaadet_and_aegean
+		icon = GFX_focus_generic_attack_greece
+		x = 10
+		y = 6
+		cost = 10
+		prerequisite = { focus = TRB_avenge_sarighamysh_and_erzurum }
+		prerequisite = { focus = TRB_burn_the_tripartite_concessions }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 10
+			modifier = {
+			factor = 0
+			date < 1938.8.1
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_storm_dersaadet_and_aegean"
+			if = {
+				limit = { IBS = { exists = yes } }
+				IBS = { country_event = { id = trb_events.50 days = 1 } }
+			}
+			if = {
+				limit = { GRE = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = GRE
+					generator = { 339 341 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_proclaim_the_eternal_ittihat_empire
+		icon = GFX_focus_TUR_turanist_ambition
+		x = 10
+		y = 7
+		cost = 10
+		prerequisite = { focus = TRB_storm_dersaadet_and_aegean }
+		available = {
+			controls_state = 354
+			controls_state = 49
+			controls_state = 797
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_proclaim_the_eternal_ittihat_empire"
+			set_cosmetic_tag = TRB_ITTIHAT
+			add_ideas = TRB_spirit_eternal_ittihat_state
+			country_event = { id = trb_events.22 days = 1 }
+			hidden_effect = {
+				TRB_fire_super_event_2_effect = yes
+				news_event = { id = trb_news.2 hours = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_the_red_dawn_of_trabzon
+		icon = GFX_focus_generic_soviet_politics
+		x = 17
+		y = 2
+		cost = 5
+		prerequisite = { focus = TRB_audit_the_mountain_arsenals }
+		prerequisite = { focus = TRB_fate_of_the_coastal_councils }
+		mutually_exclusive = { focus = TRB_banner_of_milli_direnis focus = TRB_fortress_of_the_ittihatcilar focus = TRB_the_chrysanthos_compromise }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 6
+			modifier = {
+			factor = 0
+			is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_the_red_dawn_of_trabzon"
+			set_country_flag = TRB_path_soviet_chosen
+			add_popularity = { ideology = communism popularity = 0.30 }
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = no
+			}
+			swap_ideas = {
+				remove_idea = TRB_spirit_fractured_trabzon_council
+				add_idea = TRB_spirit_trabzon_workers_soviet
+			}
+			country_event = { id = trb_events.30 days = 1 }
+		}
+	}
+
+	focus = {
+		id = TRB_collectivize_hazelnut_and_port_guilds
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 15
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_the_red_dawn_of_trabzon }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_collectivize_hazelnut_and_port_guilds"
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = -0.20
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			1082 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_red_battalions_of_the_black_sea
+		icon = GFX_focus_generic_red_flags
+		x = 19
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_the_red_dawn_of_trabzon }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_red_battalions_of_the_black_sea"
+			add_ideas = TRB_spirit_baku_congress_vanguard
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					create_unit = {
+						division = "name = \"1. Karadeniz Kızıl Muhafız Tümeni\" division_template = \"Karadeniz Piyade Tümeni\" start_experience_factor = 0.4"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"2. İşçi Şûrası Tugayı\" division_template = \"Karadeniz Piyade Tümeni\" start_experience_factor = 0.35"
+						owner = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_the_batum_treaty_with_moscow
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		x = 17
+		y = 4
+		cost = 8
+		prerequisite = { focus = TRB_collectivize_hazelnut_and_port_guilds }
+		prerequisite = { focus = TRB_red_battalions_of_the_black_sea }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 18
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_the_batum_treaty_with_moscow"
+			add_ideas = TRB_spirit_soviet_black_sea_aid
+			TRB_step_down_port_blockade_effect = yes
+			if = {
+				limit = { SOV = { exists = yes } }
+				SOV = { country_event = { id = trb_events.31 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_congress_of_eastern_peoples
+		icon = GFX_focus_SOV_international_union_of_soviet_republics
+		x = 15
+		y = 5
+		cost = 10
+		prerequisite = { focus = TRB_the_batum_treaty_with_moscow }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 12
+			modifier = {
+			factor = 0
+			date < 1937.6.1
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_congress_of_eastern_peoples"
+			1084 = {
+				if = {
+					limit = { NOT = { is_core_of = ROOT } }
+					add_core_of = ROOT
+				}
+			}
+			1085 = {
+				if = {
+					limit = { NOT = { is_core_of = ROOT } }
+					add_core_of = ROOT
+				}
+			}
+			if = {
+				limit = { ARM = { exists = yes } }
+				ARM = { country_event = { id = trb_events.33 days = 1 } }
+			}
+			if = {
+				limit = { KUR = { exists = yes } }
+				KUR = { country_event = { id = trb_events.33 days = 2 } }
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_peoples_war_against_imperialist_mandates
+		icon = GFX_focus_generic_communism_anti_fascism
+		x = 19
+		y = 5
+		cost = 10
+		prerequisite = { focus = TRB_the_batum_treaty_with_moscow }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 12
+			modifier = {
+			factor = 0
+			date < 1937.9.1
+			}
+			modifier = {
+			factor = 0
+			has_war = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_peoples_war_against_imperialist_mandates"
+			TRB_add_misak_i_milli_claims_effect = yes
+			if = {
+				limit = { TUR = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = annex_everything
+					target = TUR
+				}
+			}
+			if = {
+				limit = { CIL = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = annex_everything
+					target = CIL
+				}
+			}
+			if = {
+				limit = { ANT = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = annex_everything
+					target = ANT
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_break_the_imperialist_straits_chain
+		icon = GFX_focus_generic_join_comintern
+		x = 17
+		y = 6
+		cost = 10
+		prerequisite = { focus = TRB_congress_of_eastern_peoples }
+		prerequisite = { focus = TRB_peoples_war_against_imperialist_mandates }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 12
+			modifier = {
+			factor = 0
+			date < 1938.6.1
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_break_the_imperialist_straits_chain"
+			if = {
+				limit = {
+					is_in_faction = no
+					SOV = {
+						exists = yes
+						is_faction_leader = yes
+						has_government = communism
+					}
+				}
+				SOV = { country_event = { id = generic.2 } }
+			}
+			if = {
+				limit = { IBS = { exists = yes } }
+				IBS = { country_event = { id = trb_events.50 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_union_of_anatolian_and_caucasian_soviets
+		icon = GFX_focus_SOV_the_supreme_soviet
+		x = 17
+		y = 7
+		cost = 10
+		prerequisite = { focus = TRB_break_the_imperialist_straits_chain }
+		available = {
+			controls_state = 354
+			controls_state = 49
+			controls_state = 1084
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_union_of_anatolian_and_caucasian_soviets"
+			set_cosmetic_tag = TRB_SOVIET
+			add_ideas = TRB_spirit_peoples_union_of_anatolia
+			add_political_power = 150
+			hidden_effect = {
+				TRB_fire_super_event_3_effect = yes
+				news_event = { id = trb_news.3 hours = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_the_chrysanthos_compromise
+		icon = GFX_focus_GRE_an_orthodox_state
+		x = 24
+		y = 2
+		cost = 5
+		prerequisite = { focus = TRB_audit_the_mountain_arsenals }
+		prerequisite = { focus = TRB_fate_of_the_coastal_councils }
+		mutually_exclusive = { focus = TRB_banner_of_milli_direnis focus = TRB_fortress_of_the_ittihatcilar focus = TRB_the_red_dawn_of_trabzon }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 5
+			modifier = {
+			factor = 0
+			is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_the_chrysanthos_compromise"
+			set_country_flag = TRB_path_pontus_chosen
+			add_popularity = { ideology = democratic popularity = 0.30 }
+			set_politics = {
+				ruling_party = democratic
+				election_frequency = 48
+				elections_allowed = yes
+			}
+			swap_ideas = {
+				remove_idea = TRB_spirit_fractured_trabzon_council
+				add_idea = TRB_spirit_pontic_autonomous_charter
+			}
+			country_event = { id = trb_events.40 days = 1 }
+		}
+	}
+
+	focus = {
+		id = TRB_the_sumela_civic_concordat
+		icon = GFX_focus_generic_vote
+		x = 22
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_the_chrysanthos_compromise }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_the_sumela_civic_concordat"
+			add_stability = 0.10
+			add_ideas = TRB_spirit_sumela_cultural_accord
+			add_power_balance_value = {
+				id = TRB_trabzon_power_balance
+				value = -0.15
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_open_trabzon_to_entente_commerce
+		icon = GFX_focus_generic_approach_the_west
+		x = 26
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_the_chrysanthos_compromise }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_open_trabzon_to_entente_commerce"
+			add_ideas = TRB_spirit_entente_maritime_commerce
+			TRB_step_down_port_blockade_effect = yes
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_the_erivan_trabzon_diplomatic_mission
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 24
+		y = 4
+		cost = 8
+		prerequisite = { focus = TRB_the_sumela_civic_concordat }
+		prerequisite = { focus = TRB_open_trabzon_to_entente_commerce }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 18
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_the_erivan_trabzon_diplomatic_mission"
+			if = {
+				limit = { ARM = { exists = yes } }
+				ARM = { country_event = { id = trb_events.41 days = 1 } }
+			}
+			else = {
+				add_political_power = 100
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_hellenic_naval_guarantee
+		icon = GFX_focus_generic_befriend_greece
+		x = 22
+		y = 5
+		cost = 8
+		prerequisite = { focus = TRB_the_erivan_trabzon_diplomatic_mission }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_hellenic_naval_guarantee"
+			if = {
+				limit = { GRE = { exists = yes } }
+				GRE = { country_event = { id = trb_events.43 days = 1 } }
+			}
+			if = {
+				limit = { IBS = { exists = yes } }
+				add_opinion_modifier = {
+					target = IBS
+					modifier = TRB_entente_straits_guarantor
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_reclaim_western_pontus_coast
+		icon = GFX_goal_generic_occupy_states_coastal
+		x = 26
+		y = 5
+		cost = 10
+		prerequisite = { focus = TRB_the_erivan_trabzon_diplomatic_mission }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 12
+			modifier = {
+			factor = 0
+			date < 1937.7.1
+			}
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_reclaim_western_pontus_coast"
+			355 = {
+				if = {
+					limit = { NOT = { is_core_of = ROOT } }
+					add_core_of = ROOT
+				}
+			}
+			356 = {
+				if = {
+					limit = { NOT = { is_claimed_by = ROOT } }
+					add_claim_by = ROOT
+				}
+			}
+			798 = {
+				if = {
+					limit = { NOT = { is_claimed_by = ROOT } }
+					add_claim_by = ROOT
+				}
+			}
+			if = {
+				limit = { TUR = { exists = yes NOT = { is_in_faction_with = ROOT } } }
+				create_wargoal = {
+					type = take_state_focus
+					target = TUR
+					generator = { 355 356 798 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_shield_of_democratic_anatolia
+		icon = GFX_focus_GRE_reviving_the_double_headed_eagle
+		x = 24
+		y = 6
+		cost = 10
+		prerequisite = { focus = TRB_hellenic_naval_guarantee }
+		prerequisite = { focus = TRB_reclaim_western_pontus_coast }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_shield_of_democratic_anatolia"
+			if = {
+				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
+				create_faction = TRB_pontic_caucasian_faction
+				if = {
+					limit = {
+						ARM = {
+							exists = yes
+							is_in_faction = no
+							is_subject = no
+							NOT = { has_war_with = ROOT }
+						}
+					}
+					ARM = { country_event = { id = trb_events.45 days = 1 } }
+				}
+			}
+			else = {
+				add_political_power = 120
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_proclaim_the_pontic_commonwealth
+		icon = GFX_focus_GRE_byzantine_themata
+		x = 24
+		y = 7
+		cost = 10
+		prerequisite = { focus = TRB_shield_of_democratic_anatolia }
+		available = {
+			controls_state = 354
+			controls_state = 1082
+			controls_state = 1083
+			controls_state = 355
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_proclaim_the_pontic_commonwealth"
+			set_cosmetic_tag = TRB_PONTUS
+			add_ideas = TRB_spirit_pontic_armenian_confederation_spirit
+			add_political_power = 150
+			hidden_effect = {
+				TRB_fire_super_event_4_effect = yes
+				news_event = { id = trb_news.4 hours = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_rehabilitate_trabzon_harbor
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 32
+		y = 0
+		cost = 8
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_rehabilitate_trabzon_harbor"
+			TRB_step_down_port_blockade_effect = yes
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_rize_tea_and_hazelnut_cooperatives
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 30
+		y = 1
+		cost = 8
+		prerequisite = { focus = TRB_rehabilitate_trabzon_harbor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_rize_tea_and_hazelnut_cooperatives"
+			1082 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_gumushane_chrome_and_copper_mines
+		icon = GFX_focus_generic_mining_industry
+		x = 34
+		y = 1
+		cost = 8
+		prerequisite = { focus = TRB_rehabilitate_trabzon_harbor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_gumushane_chrome_and_copper_mines"
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:TRB_macka_tophane_organization = {
+					add_mio_size = 1
+					unlock_mio_trait_tooltip = TRB_mio_trait_gumushane_copper_shell_casings
+				}
+			}
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_resource = {
+						type = steel
+						amount = 12
+					}
+					add_resource = {
+						type = chromium
+						amount = 14
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_pierce_the_zigana_tunnel
+		icon = GFX_focus_generic_railroad
+		x = 32
+		y = 2
+		cost = 10
+		prerequisite = { focus = TRB_rize_tea_and_hazelnut_cooperatives }
+		prerequisite = { focus = TRB_gumushane_chrome_and_copper_mines }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_pierce_the_zigana_tunnel"
+			add_ideas = TRB_spirit_zigana_industrial_corridor
+			if = {
+				limit = {
+					controls_province = 9932
+					controls_province = 9886
+				}
+				build_railway = {
+					level = 2
+					start_province = 9932
+					target_province = 9886
+				}
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_macka_arms_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 30
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_pierce_the_zigana_tunnel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_macka_arms_workshops"
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:TRB_surmene_silah_organization = {
+					add_mio_size = 1
+					unlock_mio_trait_tooltip = TRB_mio_trait_macka_underground_lathes
+				}
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_black_sea_merchant_marine
+		icon = GFX_focus_generic_merchant_fleet
+		x = 34
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_pierce_the_zigana_tunnel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_black_sea_merchant_marine"
+			TRB_step_down_port_blockade_effect = yes
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 25
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_trabzon_sultani_and_technical_school
+		icon = GFX_focus_generic_university_1
+		x = 32
+		y = 4
+		cost = 10
+		prerequisite = { focus = TRB_macka_arms_workshops }
+		prerequisite = { focus = TRB_black_sea_merchant_marine }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_trabzon_sultani_and_technical_school"
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = TRB_coruh_hydroelectric_projects
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 30
+		y = 5
+		cost = 8
+		prerequisite = { focus = TRB_trabzon_sultani_and_technical_school }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_coruh_hydroelectric_projects"
+			add_tech_bonus = {
+				name = TRB_coruh_hydroelectric_projects
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+			1082 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_surmene_steel_and_cutlery_arsenals
+		icon = GFX_focus_generic_steel_mill
+		x = 34
+		y = 5
+		cost = 8
+		prerequisite = { focus = TRB_trabzon_sultani_and_technical_school }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_surmene_steel_and_cutlery_arsenals"
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:TRB_surmene_silah_organization = {
+					add_mio_size = 1
+					unlock_mio_trait_tooltip = TRB_mio_trait_surmene_dagger_and_barrel_tempering
+				}
+			}
+			add_tech_bonus = {
+				name = TRB_surmene_steel_and_cutlery_arsenals
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_resource = {
+						type = steel
+						amount = 12
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_karadeniz_institute_of_science
+		icon = GFX_focus_generic_university_2
+		x = 32
+		y = 6
+		cost = 10
+		prerequisite = { focus = TRB_coruh_hydroelectric_projects }
+		prerequisite = { focus = TRB_surmene_steel_and_cutlery_arsenals }
+		available = {
+			num_of_factories > 30
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_karadeniz_institute_of_science"
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = TRB_general_staff_of_boztepe
+		icon = GFX_focus_generic_military_academy
+		x = 41
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_general_staff_of_boztepe"
+			army_experience = 35
+			navy_experience = 25
+			air_experience = 25
+			add_doctrine_cost_reduction = {
+				name = TRB_general_staff_of_boztepe
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_fortify_zigana_and_kop_passes
+		icon = GFX_focus_generic_mountain_fortification
+		x = 39
+		y = 1
+		cost = 8
+		prerequisite = { focus = TRB_general_staff_of_boztepe }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_fortify_zigana_and_kop_passes"
+			add_ideas = TRB_spirit_zigana_fortress_vigilance
+			1083 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 9886
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 3979
+						instant_build = yes
+					}
+				}
+			}
+			1082 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 7454
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_ipsiz_receps_armed_takas
+		icon = GFX_focus_generic_black_sea_focus
+		x = 43
+		y = 1
+		cost = 8
+		prerequisite = { focus = TRB_general_staff_of_boztepe }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_ipsiz_receps_armed_takas"
+			add_ideas = TRB_spirit_black_sea_taka_flotilla
+			custom_effect_tooltip = TRB_gain_2_taka_flotilla_tt
+			add_to_variable = { TRB_taka_fleet_strength_var = 2 }
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:TRB_trabzon_tersanesi_organization = {
+					add_mio_size = 1
+					unlock_mio_trait_tooltip = TRB_mio_trait_armed_taka_raiders
+				}
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			1082 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_kackar_mountaineer_school
+		icon = GFX_focus_SMB_a_land_of_mountains
+		x = 38
+		y = 2
+		cost = 8
+		prerequisite = { focus = TRB_fortify_zigana_and_kop_passes }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_kackar_mountaineer_school"
+			add_ideas = TRB_spirit_zigana_mountain_corps
+			add_tech_bonus = {
+				name = TRB_kackar_mountaineer_school
+				bonus = 1.0
+				uses = 2
+				category = mountaineers_tech
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_mountain_pack_artillery
+		icon = GFX_goal_generic_army_artillery2
+		x = 40
+		y = 2
+		cost = 8
+		prerequisite = { focus = TRB_fortify_zigana_and_kop_passes }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_mountain_pack_artillery"
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:TRB_macka_tophane_organization = {
+					add_mio_size = 1
+					unlock_mio_trait_tooltip = TRB_mio_trait_collapsible_zigana_howitzers
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 200
+				producer = TRB
+			}
+			add_tech_bonus = {
+				name = TRB_mountain_pack_artillery
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_faroz_torpedo_and_submarine_pens
+		icon = GFX_goal_generic_navy_submarine
+		x = 42
+		y = 2
+		cost = 8
+		prerequisite = { focus = TRB_ipsiz_receps_armed_takas }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_faroz_torpedo_and_submarine_pens"
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:TRB_trabzon_tersanesi_organization = {
+					add_mio_size = 1
+					unlock_mio_trait_tooltip = TRB_mio_trait_faroz_coastal_sub_pens
+				}
+			}
+			add_tech_bonus = {
+				name = TRB_faroz_torpedo_and_submarine_pens
+				bonus = 1.0
+				uses = 2
+				category = ss_tech
+				category = dd_tech
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						province = 9932
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_boztepe_airfield_expansion
+		icon = GFX_focus_generic_air_bases
+		x = 44
+		y = 2
+		cost = 8
+		prerequisite = { focus = TRB_general_staff_of_boztepe }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_boztepe_airfield_expansion"
+			add_ideas = TRB_spirit_boztepe_sky_watch
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:TRB_boztepe_tayyare_organization = {
+					add_mio_size = 1
+					unlock_mio_trait_tooltip = TRB_mio_trait_boztepe_wind_tunnel_rigging
+				}
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = air_base
+						level = 3
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_modernize_the_kolordu_doctrine
+		icon = GFX_focus_generic_army_doctrines_2
+		x = 39
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_kackar_mountaineer_school }
+		prerequisite = { focus = TRB_mountain_pack_artillery }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_modernize_the_kolordu_doctrine"
+			army_experience = 30
+			add_doctrine_cost_reduction = {
+				name = TRB_modernize_the_kolordu_doctrine
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_black_sea_coastal_cruisers
+		icon = GFX_focus_generic_cruiser2
+		x = 42
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_faroz_torpedo_and_submarine_pens }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_black_sea_coastal_cruisers"
+			add_doctrine_cost_reduction = {
+				name = TRB_black_sea_coastal_cruisers
+				cost_reduction = 0.5
+				uses = 2
+				category = naval_doctrine
+			}
+			add_tech_bonus = {
+				name = TRB_black_sea_coastal_cruisers
+				bonus = 1.0
+				uses = 1
+				category = ca_tech
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_wings_over_pontic_peaks
+		icon = GFX_focus_generic_cas_aircraft
+		x = 44
+		y = 3
+		cost = 8
+		prerequisite = { focus = TRB_boztepe_airfield_expansion }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_wings_over_pontic_peaks"
+			air_experience = 40
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				mio:TRB_boztepe_tayyare_organization = {
+					add_mio_size = 1
+					unlock_mio_trait_tooltip = TRB_mio_trait_fog_diving_mountain_cas
+				}
+			}
+			add_doctrine_cost_reduction = {
+				name = TRB_wings_over_pontic_peaks
+				cost_reduction = 0.5
+				uses = 2
+				category = air_doctrine
+			}
+			add_tech_bonus = {
+				name = TRB_wings_over_pontic_peaks
+				bonus = 1.0
+				uses = 1
+				category = light_air
+			}
+		}
+	}
+
+	focus = {
+		id = TRB_unbreakable_shield_of_the_north
+		icon = GFX_focus_generic_home_defense
+		x = 41
+		y = 4
+		cost = 10
+		prerequisite = { focus = TRB_modernize_the_kolordu_doctrine }
+		prerequisite = { focus = TRB_black_sea_coastal_cruisers focus = TRB_wings_over_pontic_peaks }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 16
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed TRB_unbreakable_shield_of_the_north"
+			army_experience = 50
+			add_tech_bonus = {
+				name = TRB_unbreakable_shield_of_the_north
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+			354 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						province = 9932
+						instant_build = yes
+					}
+				}
+			}
+			1082 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						province = 11753
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+}

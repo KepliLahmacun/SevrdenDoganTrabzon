@@ -1,0 +1,70 @@
+TRB_trabzon_power_balance = {
+	initial_value = -0.15
+	left_side = TRB_bop_council_side
+	right_side = TRB_bop_militia_side
+	decision_category = TRB_bop_decision_category
+
+	range = {
+		id = TRB_bop_balanced_range
+		min = -0.20
+		max = 0.20
+		modifier = {
+			stability_factor = 0.05
+			war_support_factor = 0.05
+			political_power_factor = 0.05
+		}
+	}
+
+	side = {
+		id = TRB_bop_council_side
+		icon = GFX_bop_SWI_centralization_council_side
+		range = {
+			id = TRB_bop_council_dominant
+			min = -0.65
+			max = -0.20
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.10
+				research_speed_factor = 0.03
+			}
+		}
+		range = {
+			id = TRB_bop_council_supreme
+			min = -1.0
+			max = -0.65
+			modifier = {
+				stability_factor = 0.15
+				political_power_factor = 0.15
+				production_speed_buildings_factor = 0.08
+				research_speed_factor = 0.05
+			}
+		}
+	}
+
+	side = {
+		id = TRB_bop_militia_side
+		icon = GFX_bop_SWI_centralization_canton_side
+		range = {
+			id = TRB_bop_militia_dominant
+			min = 0.20
+			max = 0.65
+			modifier = {
+				war_support_factor = 0.10
+				conscription_factor = 0.10
+				army_core_defence_factor = 0.08
+			}
+		}
+		range = {
+			id = TRB_bop_militia_supreme
+			min = 0.65
+			max = 1.0
+			modifier = {
+				war_support_factor = 0.15
+				conscription_factor = 0.18
+				army_core_attack_factor = 0.10
+				army_core_defence_factor = 0.12
+				stability_factor = -0.05
+			}
+		}
+	}
+}

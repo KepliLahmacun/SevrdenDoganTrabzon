@@ -1,0 +1,125 @@
+scripted_gui = {
+	trb_sevres_command_gui = {
+		context_type = decision_category
+		window_name = "trb_sevres_command_gui_window"
+
+		visible = {
+			original_tag = TRB
+		}
+
+		triggers = {
+			trb_btn_expand_takas_click_enabled = {
+				TRB_can_expand_taka_flotilla = yes
+			}
+			trb_btn_arm_kuvayi_cells_click_enabled = {
+				TRB_can_arm_kuvayi_cells = yes
+			}
+			trb_btn_bribe_straits_inspectors_click_enabled = {
+				TRB_can_bribe_straits_inspectors = yes
+			}
+		}
+
+		effects = {
+			trb_btn_expand_takas_click = {
+				add_political_power = -25
+				add_command_power = -15
+				add_to_variable = { TRB_taka_fleet_strength_var = 1 }
+				clamp_variable = {
+					var = TRB_taka_fleet_strength_var
+					min = 0
+					max = 10
+				}
+				add_equipment_to_stockpile = {
+					type = convoy_1
+					amount = 6
+				}
+				set_country_flag = {
+					flag = TRB_taka_expansion_cooldown_flag
+					days = 35
+					value = 1
+				}
+			}
+
+			trb_btn_arm_kuvayi_cells_click = {
+				add_command_power = -20
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -250
+				}
+				add_to_variable = { TRB_anatolian_network_var = 15 }
+				clamp_variable = {
+					var = TRB_anatolian_network_var
+					min = 0
+					max = 100
+				}
+				TRB_add_sevres_escalation_5_effect = yes
+				set_country_flag = {
+					flag = TRB_kuvayi_cells_cooldown_flag
+					days = 30
+					value = 1
+				}
+			}
+
+			trb_btn_bribe_straits_inspectors_click = {
+				add_political_power = -35
+				add_to_variable = { TRB_sevres_escalation_var = -10 }
+				clamp_variable = {
+					var = TRB_sevres_escalation_var
+					min = 0
+					max = 100
+				}
+				set_country_flag = {
+					flag = TRB_straits_bribe_cooldown_flag
+					days = 45
+					value = 1
+				}
+			}
+		}
+
+		properties = {
+			trb_escalation_progressbar = {
+				frame = TRB_sevres_escalation_var
+			}
+		}
+
+		ai_enabled = {
+			original_tag = TRB
+		}
+
+		ai_test_interval = 360
+
+		ai_check = {
+			original_tag = TRB
+		}
+
+		ai_weights = {
+			trb_btn_expand_takas_click = {
+				ai_will_do = {
+					base = 5
+					modifier = {
+						factor = 0
+						check_variable = { TRB_taka_fleet_strength_var > 4 }
+					}
+				}
+			}
+			trb_btn_arm_kuvayi_cells_click = {
+				ai_will_do = {
+					base = 8
+					modifier = {
+						factor = 0
+						has_equipment = { infantry_equipment < 1200 }
+					}
+				}
+			}
+			trb_btn_bribe_straits_inspectors_click = {
+				ai_will_do = {
+					base = 10
+					modifier = {
+						factor = 0
+						check_variable = { TRB_sevres_escalation_var < 60 }
+					}
+				}
+			}
+		}
+	}
+}

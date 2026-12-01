@@ -1,0 +1,109 @@
+division_template = {
+	name = "Karadeniz Piyade Tümeni"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Zigana Dağcı Tugayı"
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+		mountaineers = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		artillery = { x = 0 y = 1 }
+	}
+	priority = 2
+}
+
+division_template = {
+	name = "Muhafaza-i Hukuk Milis Alayı"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+	priority = 0
+}
+
+units = {
+	division = {
+		name = "1. Trabzon Muhafaza-i Hukuk Tümeni"
+		location = 9932
+		division_template = "Karadeniz Piyade Tümeni"
+		start_experience_factor = 0.35
+		start_equipment_factor = 0.85
+	}
+	division = {
+		name = "15. Kolordu İhtiyat Tümeni"
+		location = 3714
+		division_template = "Karadeniz Piyade Tümeni"
+		start_experience_factor = 0.40
+		start_equipment_factor = 0.85
+	}
+	division = {
+		name = "1. Zigana Dağcı Tugayı"
+		location = 9886
+		division_template = "Zigana Dağcı Tugayı"
+		start_experience_factor = 0.50
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "2. Kop Geçidi Dağcı Tugayı"
+		location = 3979
+		division_template = "Zigana Dağcı Tugayı"
+		start_experience_factor = 0.45
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "Rize Sahil Muhafız Alayı"
+		location = 11753
+		division_template = "Muhafaza-i Hukuk Milis Alayı"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.75
+	}
+	division = {
+		name = "Kaçkar Milis Alayı"
+		location = 7454
+		division_template = "Muhafaza-i Hukuk Milis Alayı"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.75
+	}
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_1
+			creator = "TRB"
+		}
+		requested_factories = 2
+		progress = 0.45
+		efficiency = 60
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "TRB"
+		}
+		requested_factories = 1
+		progress = 0.30
+		efficiency = 50
+	}
+}

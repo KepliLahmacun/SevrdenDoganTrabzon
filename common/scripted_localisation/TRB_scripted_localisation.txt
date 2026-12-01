@@ -1,0 +1,139 @@
+defined_text = {
+	name = GetLogRoot
+	text = {
+		localization_key = TRB_LOG_ROOT
+	}
+}
+
+defined_text = {
+	name = GetTRBEscalationStageText
+	text = {
+		trigger = {
+			check_variable = { TRB_sevres_escalation_var > 74.9 }
+		}
+		localization_key = TRB_ESCALATION_STAGE_4
+	}
+	text = {
+		trigger = {
+			check_variable = { TRB_sevres_escalation_var > 49.9 }
+		}
+		localization_key = TRB_ESCALATION_STAGE_3
+	}
+	text = {
+		trigger = {
+			check_variable = { TRB_sevres_escalation_var > 34.9 }
+		}
+		localization_key = TRB_ESCALATION_STAGE_2
+	}
+	text = {
+		localization_key = TRB_ESCALATION_STAGE_1
+	}
+}
+
+defined_text = {
+	name = GetTRBSuperEventTitle
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 1 } }
+		localization_key = TRB_SE_1_MISAK.t
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 2 } }
+		localization_key = TRB_SE_2_ITTIHAT.t
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 3 } }
+		localization_key = TRB_SE_3_SOVIET.t
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 4 } }
+		localization_key = TRB_SE_4_PONTUS.t
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 5 } }
+		localization_key = TRB_SE_5_LOZAN.t
+	}
+	text = {
+		localization_key = TRB_SE_1_MISAK.t
+	}
+}
+
+defined_text = {
+	name = GetTRBSuperEventQuote
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 1 } }
+		localization_key = TRB_SE_1_MISAK.q
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 2 } }
+		localization_key = TRB_SE_2_ITTIHAT.q
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 3 } }
+		localization_key = TRB_SE_3_SOVIET.q
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 4 } }
+		localization_key = TRB_SE_4_PONTUS.q
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 5 } }
+		localization_key = TRB_SE_5_LOZAN.q
+	}
+	text = {
+		localization_key = TRB_SE_1_MISAK.q
+	}
+}
+
+defined_text = {
+	name = GetTRBSuperEventButton
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 1 } }
+		localization_key = TRB_SE_1_MISAK.a
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 2 } }
+		localization_key = TRB_SE_2_ITTIHAT.a
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 3 } }
+		localization_key = TRB_SE_3_SOVIET.a
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 4 } }
+		localization_key = TRB_SE_4_PONTUS.a
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 5 } }
+		localization_key = TRB_SE_5_LOZAN.a
+	}
+	text = {
+		localization_key = TRB_SE_1_MISAK.a
+	}
+}
+
+defined_text = {
+	name = GetTRBSuperEventImage
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 1 } }
+		localization_key = GFX_TRB_se_1_misak
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 2 } }
+		localization_key = GFX_TRB_se_2_ittihat
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 3 } }
+		localization_key = GFX_TRB_se_3_soviet
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 4 } }
+		localization_key = GFX_TRB_se_4_pontus
+	}
+	text = {
+		trigger = { check_variable = { TRB_active_super_event_id = 5 } }
+		localization_key = GFX_TRB_se_5_lozan
+	}
+	text = {
+		localization_key = GFX_TRB_se_1_misak
+	}
+}

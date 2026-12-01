@@ -1,0 +1,218 @@
+focus_tree = {
+	id = KUR_kurdish_emirate_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = KUR
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = KUR_diyarbakir_tribal_divan
+		icon = GFX_focus_generic_improve_the_administration
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed KUR_diyarbakir_tribal_divan"
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = KUR_organize_hamidiye_and_ashiret_horsemen
+		icon = GFX_goal_generic_cavalry
+		x = 3
+		y = 1
+		cost = 8
+		prerequisite = { focus = KUR_diyarbakir_tribal_divan }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed KUR_organize_hamidiye_and_ashiret_horsemen"
+			army_experience = 25
+			add_ideas = KUR_mountain_cavalry_levies
+		}
+	}
+
+	focus = {
+		id = KUR_tigris_valley_caravan_routes
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 7
+		y = 1
+		cost = 8
+		prerequisite = { focus = KUR_diyarbakir_tribal_divan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed KUR_tigris_valley_caravan_routes"
+			350 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_anglo_mesopotamian_oil_compact
+		icon = GFX_focus_generic_approach_the_west
+		x = 3
+		y = 2
+		cost = 8
+		prerequisite = { focus = KUR_organize_hamidiye_and_ashiret_horsemen }
+		prerequisite = { focus = KUR_tigris_valley_caravan_routes }
+		mutually_exclusive = { focus = KUR_autonomous_mountain_confederation }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed KUR_anglo_mesopotamian_oil_compact"
+			add_ideas = KUR_mesopotamian_oil_and_arms_pact
+			350 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_autonomous_mountain_confederation
+		icon = GFX_focus_SMB_a_land_of_mountains
+		x = 7
+		y = 2
+		cost = 8
+		prerequisite = { focus = KUR_organize_hamidiye_and_ashiret_horsemen }
+		prerequisite = { focus = KUR_tigris_valley_caravan_routes }
+		mutually_exclusive = { focus = KUR_anglo_mesopotamian_oil_compact }
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed KUR_autonomous_mountain_confederation"
+			add_war_support = 0.12
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1200
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_ergani_copper_and_arms_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 3
+		y = 3
+		cost = 8
+		prerequisite = { focus = KUR_anglo_mesopotamian_oil_compact focus = KUR_autonomous_mountain_confederation }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed KUR_ergani_copper_and_arms_workshops"
+			350 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_resource = {
+						type = steel
+						amount = 10
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_fortify_bitlis_and_munzur_gorges
+		icon = GFX_focus_generic_mountain_fortification
+		x = 7
+		y = 3
+		cost = 8
+		prerequisite = { focus = KUR_anglo_mesopotamian_oil_compact focus = KUR_autonomous_mountain_confederation }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed KUR_fortify_bitlis_and_munzur_gorges"
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 150
+			}
+			350 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 4512
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_shield_of_the_zagros_and_taurus
+		icon = GFX_focus_generic_home_defense
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = KUR_ergani_copper_and_arms_workshops }
+		prerequisite = { focus = KUR_fortify_bitlis_and_munzur_gorges }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 16
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed KUR_shield_of_the_zagros_and_taurus"
+			add_research_slot = 1
+			add_doctrine_cost_reduction = {
+				name = KUR_shield_of_the_zagros_and_taurus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+}

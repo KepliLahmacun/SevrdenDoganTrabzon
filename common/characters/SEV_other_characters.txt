@@ -1,0 +1,118 @@
+characters = {
+	IBS_allied_straits_commission = {
+		name = IBS_allied_straits_commission
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_Britain_Generic_navy_1"
+				small = "GFX_idea_generic_navy_europe_1"
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			desc = IBS_allied_straits_commission_desc
+			traits = { }
+			expire = "1960.1.1.1"
+			id = -1
+		}
+		country_leader = {
+			ideology = liberalism
+			desc = IBS_allied_straits_commission_desc
+			traits = { }
+			expire = "1960.1.1.1"
+			id = -1
+		}
+	}
+
+	IBS_charles_harington_garrison = {
+		name = IBS_charles_harington_garrison
+		portraits = {
+			army = {
+				large = "GFX_Portrait_Britain_Generic_land_2"
+				small = "GFX_idea_generic_army_europe_2"
+			}
+		}
+		corps_commander = {
+			traits = { defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	CIL_edouard_bremond = {
+		name = CIL_edouard_bremond
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_France_Generic_land_2"
+				small = "GFX_idea_generic_political_advisor_europe_3"
+			}
+			army = {
+				large = "GFX_Portrait_France_Generic_land_2"
+				small = "GFX_idea_generic_army_europe_3"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			desc = CIL_edouard_bremond_desc
+			traits = { }
+			expire = "1960.1.1.1"
+			id = -1
+		}
+		country_leader = {
+			ideology = conservatism
+			desc = CIL_edouard_bremond_desc
+			traits = { }
+			expire = "1960.1.1.1"
+			id = -1
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	ANT_giuseppe_bambara = {
+		name = ANT_giuseppe_bambara
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_Italy_Generic_land_2"
+				small = "GFX_idea_generic_political_advisor_europe_4"
+			}
+			army = {
+				large = "GFX_Portrait_Italy_Generic_land_2"
+				small = "GFX_idea_generic_army_europe_1"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			desc = ANT_giuseppe_bambara_desc
+			traits = { }
+			expire = "1960.1.1.1"
+			id = -1
+		}
+		country_leader = {
+			ideology = despotism
+			desc = ANT_giuseppe_bambara_desc
+			traits = { }
+			expire = "1960.1.1.1"
+			id = -1
+		}
+		corps_commander = {
+			traits = { engineer_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+}

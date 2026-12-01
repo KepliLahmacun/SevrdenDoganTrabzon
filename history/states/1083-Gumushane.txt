@@ -1,0 +1,38 @@
+state = {
+	id = 1083
+	name = "STATE_1083"
+	manpower = 192000
+	resources = {
+		chromium = 8
+		steel = 4
+	}
+	state_category = rural
+
+	history = {
+		owner = TRB
+		add_core_of = TRB
+		add_core_of = TUR
+		add_claim_by = ARM
+		victory_points = {
+			3979 5
+		}
+		victory_points = {
+			9886 3
+		}
+		buildings = {
+			infrastructure = 2
+			3979 = {
+				bunker = 2
+			}
+			9886 = {
+				bunker = 2
+			}
+		}
+	}
+
+	provinces = {
+		3979 9886
+	}
+
+	local_supplies = 5.0
+}

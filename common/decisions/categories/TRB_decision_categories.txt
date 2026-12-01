@@ -1,0 +1,78 @@
+TRB_bop_decision_category = {
+	icon = GFX_decision_category_power_struggle
+	priority = 100
+
+	allowed = {
+		original_tag = TRB
+	}
+
+	visible = {
+		has_power_balance = {
+			id = TRB_trabzon_power_balance
+		}
+	}
+}
+
+TRB_black_sea_smuggling_category = {
+	icon = GFX_decision_category_infiltration
+	picture = GFX_decision_cat_picture_generic_shipbuilding
+	scripted_gui = trb_sevres_command_gui
+	priority = 92
+
+	allowed = {
+		original_tag = TRB
+	}
+
+	visible = {
+		any_owned_state = {
+			is_coastal = yes
+			is_controlled_by = ROOT
+		}
+	}
+}
+
+TRB_sevres_diplomacy_and_uprisings_category = {
+	icon = GFX_decision_category_military_operation
+	priority = 98
+
+	allowed = {
+		original_tag = TRB
+	}
+
+	visible = {
+		NOT = { has_global_flag = TRB_mudanya_lozan_signed }
+	}
+}
+
+TRB_mountain_passes_defense_category = {
+	icon = GFX_decision_category_generic_mountain_fortification
+	picture = GFX_decision_cat_picture_form_mountainous_republic
+	priority = 85
+
+	allowed = {
+		original_tag = TRB
+	}
+
+	visible = {
+		controls_state = 354
+	}
+}
+
+TRB_anatolian_reunification_category = {
+	icon = GFX_decision_category_generic_independence
+	picture = GFX_decision_cat_picture_reclaim_the_empire
+	priority = 95
+
+	allowed = {
+		original_tag = TRB
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = TRB_secret_envoys_to_samsun_and_ankara
+			has_completed_focus = TRB_purge_the_submissive_pashas
+			has_completed_focus = TRB_peoples_war_against_imperialist_mandates
+			has_completed_focus = TRB_reclaim_western_pontus_coast
+		}
+	}
+}

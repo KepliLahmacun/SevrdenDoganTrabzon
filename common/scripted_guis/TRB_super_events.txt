@@ -1,0 +1,27 @@
+scripted_gui = {
+	trb_super_event_gui = {
+		context_type = player_context
+		window_name = "trb_super_event_window"
+
+		visible = {
+			is_ai = no
+			check_variable = { TRB_active_super_event_id > 0 }
+		}
+
+		effects = {
+			trb_se_dismiss_btn_click = {
+				set_variable = { TRB_active_super_event_id = 0 }
+			}
+		}
+
+		properties = {
+			trb_se_image = {
+				image = "[GetTRBSuperEventImage]"
+			}
+		}
+
+		ai_enabled = {
+			always = no
+		}
+	}
+}

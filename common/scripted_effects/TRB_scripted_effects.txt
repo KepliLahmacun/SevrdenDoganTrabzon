@@ -1,0 +1,314 @@
+TRB_step_down_port_blockade_effect = {
+	if = {
+		limit = {
+			has_idea = TRB_spirit_blockaded_port_economy
+		}
+		swap_ideas = {
+			remove_idea = TRB_spirit_blockaded_port_economy
+			add_idea = TRB_spirit_smuggler_port_economy
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = TRB_spirit_smuggler_port_economy
+		}
+		swap_ideas = {
+			remove_idea = TRB_spirit_smuggler_port_economy
+			add_idea = TRB_spirit_thriving_black_sea_emporium
+		}
+	}
+	else = {
+		add_political_power = 75
+	}
+}
+
+TRB_integrate_ankara_officers_effect = {
+	49 = {
+		if = {
+			limit = { NOT = { is_core_of = TRB } }
+			add_core_of = TRB
+		}
+	}
+	355 = {
+		if = {
+			limit = { NOT = { is_core_of = TRB } }
+			add_core_of = TRB
+		}
+	}
+	356 = {
+		if = {
+			limit = { NOT = { is_core_of = TRB } }
+			add_core_of = TRB
+		}
+	}
+	798 = {
+		if = {
+			limit = { NOT = { is_core_of = TRB } }
+			add_core_of = TRB
+		}
+	}
+	348 = {
+		if = {
+			limit = { NOT = { is_core_of = TRB } }
+			add_core_of = TRB
+		}
+	}
+	if = {
+		limit = {
+			TUR = { exists = yes }
+		}
+		TUR = {
+			every_unit_leader = {
+				set_nationality = TRB
+			}
+		}
+		annex_country = {
+			target = TUR
+			transfer_troops = yes
+		}
+	}
+}
+
+TRB_add_misak_i_milli_claims_effect = {
+	every_state = {
+		limit = {
+			OR = {
+				state = 49
+				state = 355
+				state = 356
+				state = 798
+				state = 348
+				state = 1084
+				state = 1085
+				state = 353
+				state = 800
+				state = 350
+				state = 352
+				state = 344
+				state = 345
+				state = 349
+				state = 799
+				state = 342
+				state = 343
+				state = 346
+				state = 340
+				state = 347
+				state = 797
+				state = 339
+				state = 341
+			}
+			NOT = { is_core_of = TRB }
+			NOT = { is_claimed_by = TRB }
+		}
+		add_claim_by = TRB
+	}
+}
+
+TRB_fire_super_event_1_effect = {
+	every_country = {
+		limit = { is_ai = no }
+		set_variable = { TRB_active_super_event_id = 1 }
+		play_song = "maintheme"
+	}
+}
+
+TRB_fire_super_event_2_effect = {
+	every_country = {
+		limit = { is_ai = no }
+		set_variable = { TRB_active_super_event_id = 2 }
+		play_song = "axis_war_1"
+	}
+}
+
+TRB_fire_super_event_3_effect = {
+	every_country = {
+		limit = { is_ai = no }
+		set_variable = { TRB_active_super_event_id = 3 }
+		play_song = "comintern_war_1"
+	}
+}
+
+TRB_fire_super_event_4_effect = {
+	every_country = {
+		limit = { is_ai = no }
+		set_variable = { TRB_active_super_event_id = 4 }
+		play_song = "allies_peace_1"
+	}
+}
+
+TRB_fire_super_event_5_effect = {
+	every_country = {
+		limit = { is_ai = no }
+		set_variable = { TRB_active_super_event_id = 5 }
+		play_song = "general_peace_1"
+	}
+}
+
+TRB_check_sevres_escalation_thresholds_effect = {
+	clamp_variable = {
+		var = TRB_sevres_escalation_var
+		min = 0
+		max = 100
+	}
+	if = {
+		limit = {
+			check_variable = { TRB_sevres_escalation_var > 34.9 }
+			NOT = { has_global_flag = TRB_escalation_35_fired }
+			NOT = { has_global_flag = TRB_mudanya_lozan_signed }
+		}
+		set_global_flag = TRB_escalation_35_fired
+		country_event = { id = trb_events.60 days = 2 }
+	}
+	if = {
+		limit = {
+			check_variable = { TRB_sevres_escalation_var > 49.9 }
+			NOT = { has_global_flag = TRB_escalation_50_fired }
+			SOV = {
+				exists = yes
+				NOT = { has_war_with = TRB }
+			}
+		}
+		set_global_flag = TRB_escalation_50_fired
+		country_event = { id = trb_events.61 days = 3 }
+	}
+	if = {
+		limit = {
+			check_variable = { TRB_sevres_escalation_var > 74.9 }
+			NOT = { has_global_flag = TRB_escalation_75_fired }
+			NOT = { has_global_flag = TRB_mudanya_lozan_signed }
+		}
+		set_global_flag = TRB_escalation_75_fired
+		country_event = { id = trb_events.62 days = 2 }
+	}
+}
+
+TRB_add_sevres_escalation_5_effect = {
+	custom_effect_tooltip = TRB_add_escalation_5_tt
+	add_to_variable = { TRB_sevres_escalation_var = 5 }
+	TRB_check_sevres_escalation_thresholds_effect = yes
+}
+
+TRB_add_sevres_escalation_10_effect = {
+	custom_effect_tooltip = TRB_add_escalation_10_tt
+	add_to_variable = { TRB_sevres_escalation_var = 10 }
+	TRB_check_sevres_escalation_thresholds_effect = yes
+}
+
+TRB_add_sevres_escalation_15_effect = {
+	custom_effect_tooltip = TRB_add_escalation_15_tt
+	add_to_variable = { TRB_sevres_escalation_var = 15 }
+	TRB_check_sevres_escalation_thresholds_effect = yes
+}
+
+TRB_execute_mudanya_lozan_settlement_effect = {
+	set_global_flag = TRB_mudanya_lozan_signed
+	set_variable = { TRB_sevres_escalation_var = 0 }
+
+	if = {
+		limit = { has_idea = TRB_spirit_entente_trade_embargo }
+		remove_ideas = TRB_spirit_entente_trade_embargo
+	}
+	if = {
+		limit = { has_idea = TRB_spirit_blockaded_port_economy }
+		remove_ideas = TRB_spirit_blockaded_port_economy
+	}
+	if = {
+		limit = { has_idea = TRB_spirit_smuggler_port_economy }
+		remove_ideas = TRB_spirit_smuggler_port_economy
+	}
+	add_ideas = TRB_spirit_lausanne_sovereignty
+
+	if = {
+		limit = {
+			CIL = { exists = yes }
+			OR = {
+				controls_state = 344
+				has_war_with = CIL
+			}
+		}
+		annex_country = {
+			target = CIL
+			transfer_troops = no
+		}
+	}
+	if = {
+		limit = {
+			ANT = { exists = yes }
+			OR = {
+				controls_state = 342
+				has_war_with = ANT
+			}
+		}
+		annex_country = {
+			target = ANT
+			transfer_troops = no
+		}
+	}
+	if = {
+		limit = {
+			IBS = { exists = yes }
+			OR = {
+				controls_state = 797
+				has_war_with = IBS
+			}
+		}
+		annex_country = {
+			target = IBS
+			transfer_troops = no
+		}
+	}
+
+	every_state = {
+		limit = {
+			OR = {
+				state = 339
+				state = 340
+				state = 341
+				state = 342
+				state = 343
+				state = 344
+				state = 345
+				state = 346
+				state = 347
+				state = 349
+				state = 797
+				state = 799
+			}
+			OR = {
+				is_controlled_by = TRB
+				is_owned_by = GRE
+				is_owned_by = FRA
+				is_owned_by = ITA
+				is_owned_by = ENG
+				is_owned_by = CIL
+				is_owned_by = ANT
+				is_owned_by = IBS
+			}
+		}
+		transfer_state_to = TRB
+	}
+
+	every_country = {
+		limit = {
+			has_war_with = TRB
+			OR = {
+				original_tag = GRE
+				original_tag = ENG
+				original_tag = FRA
+				original_tag = ITA
+				is_in_faction_with = ENG
+				is_in_faction_with = FRA
+				is_in_faction_with = ITA
+				is_subject_of = ENG
+				is_subject_of = FRA
+				is_subject_of = ITA
+			}
+		}
+		white_peace = TRB
+	}
+
+	hidden_effect = {
+		TRB_fire_super_event_5_effect = yes
+		news_event = { id = trb_news.5 hours = 6 }
+	}
+}

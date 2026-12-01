@@ -1,0 +1,236 @@
+focus_tree = {
+	id = IBS_straits_commission_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = IBS
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = IBS_high_commissioners_council
+		icon = GFX_focus_generic_improve_the_administration
+		x = 5
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed IBS_high_commissioners_council"
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = IBS_reorganize_allied_police_corps
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 3
+		y = 1
+		cost = 8
+		prerequisite = { focus = IBS_high_commissioners_council }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed IBS_reorganize_allied_police_corps"
+			if = {
+				limit = { has_idea = IBS_multinational_garrison_friction }
+				remove_ideas = IBS_multinational_garrison_friction
+			}
+			army_experience = 25
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1000
+				producer = IBS
+			}
+		}
+	}
+
+	focus = {
+		id = IBS_golden_horn_customs_house
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 7
+		y = 1
+		cost = 8
+		prerequisite = { focus = IBS_high_commissioners_council }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed IBS_golden_horn_customs_house"
+			797 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = IBS_tighten_the_black_sea_inspection
+		icon = GFX_focus_TUR_the_montreux_convention
+		x = 3
+		y = 2
+		cost = 8
+		prerequisite = { focus = IBS_reorganize_allied_police_corps }
+		mutually_exclusive = { focus = IBS_constantinople_free_city_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed IBS_tighten_the_black_sea_inspection"
+			add_ideas = IBS_allied_iron_blockade
+			797 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						province = 9833
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = IBS_constantinople_free_city_charter
+		icon = GFX_focus_generic_concessions
+		x = 7
+		y = 2
+		cost = 8
+		prerequisite = { focus = IBS_golden_horn_customs_house }
+		mutually_exclusive = { focus = IBS_tighten_the_black_sea_inspection }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			factor = 12
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed IBS_constantinople_free_city_charter"
+			add_ideas = IBS_straits_free_port_prosperity
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 20
+			}
+		}
+	}
+
+	focus = {
+		id = IBS_fortify_chatalja_and_izmit_lines
+		icon = GFX_goal_generic_fortify_city
+		x = 3
+		y = 3
+		cost = 8
+		prerequisite = { focus = IBS_tighten_the_black_sea_inspection }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed IBS_fortify_chatalja_and_izmit_lines"
+			797 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 9833
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 11829
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = IBS_bosphorus_dockyard_consortium
+		icon = GFX_focus_generic_merchant_fleet
+		x = 7
+		y = 3
+		cost = 8
+		prerequisite = { focus = IBS_constantinople_free_city_charter }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 14
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed IBS_bosphorus_dockyard_consortium"
+			797 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = IBS_dardanelles_heavy_batteries
+		icon = GFX_goal_generic_army_artillery2
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = IBS_fortify_chatalja_and_izmit_lines focus = IBS_bosphorus_dockyard_consortium }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			factor = 16
+		}
+		completion_reward = {
+			log = "[GetLogRoot]: Focus Completed IBS_dardanelles_heavy_batteries"
+			add_research_slot = 1
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 150
+				producer = IBS
+			}
+			340 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						province = 9887
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+}
